@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Blue Sea - Terms of Service</title>
+    <style>
+        :root {
+            --primary-cyan: #38bdf8;
+            --primary-cyan-bg: rgba(56, 189, 248, 0.16);
+            --text-bright: #f1f5f9;
+            --text-sub: #94a3b8;
+            --border-glow: rgba(56, 189, 248, 0.25);
+            --bar-bg: rgba(15, 23, 42, 0.92);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; word-break: keep-all; }
+        body {
+            background-color: transparent;
+            color: var(--text-bright);
+            padding: 0 12px 16px 12px;
+            font-size: 0.85rem;
+            line-height: 1.72;
+        }
+        .lang-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 4px;
+            margin: 0 -4px 14px -4px;
+            background: var(--bar-bg);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-glow);
+        }
+        .lang-btn {
+            appearance: none;
+            border: 1px solid var(--border-glow);
+            background: rgba(30, 41, 59, 0.7);
+            color: var(--text-sub);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .lang-btn:hover {
+            color: var(--text-bright);
+            border-color: var(--primary-cyan);
+        }
+        .lang-btn.active {
+            background: var(--primary-cyan-bg);
+            color: var(--primary-cyan);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+        h3 { color: var(--primary-cyan); margin-bottom: 7px; font-size: 0.95rem; font-weight: 700; }
+        p { color: var(--text-sub); margin-bottom: 10px; }
+        ul { margin-left: 18px; color: var(--text-sub); margin-bottom: 10px; }
+        li { margin-bottom: 5px; }
+        b { color: var(--text-bright); }
+        .update-date { color: var(--primary-cyan); font-weight: 600; margin-bottom: 14px; font-size: 0.82rem; }
+        .section { margin-bottom: 18px; border-bottom: 1px dashed var(--border-glow); padding-bottom: 14px; }
+        .section:last-child { border-bottom: none; }
+        .legal-box {
+            background: rgba(56, 189, 248, 0.06);
+            border-left: 3px solid var(--primary-cyan);
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin: 8px 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="lang-bar" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">한글</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+        <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+        <button type="button" class="lang-btn" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-lang="id" onclick="setLang('id')">Bahasa Indonesia</button>
+    </nav>
+
+    <!-- 1. ENGLISH -->
+    <div id="lang-en" class="lang-content active" lang="en">
+        <div class="update-date">Effective &amp; Last Updated: December 12, 2026 (Ver 1.1 - Mainnet)</div>
+
+        <div class="section">
+            <h3>Article 1 (Purpose)</h3>
+            <p>These Terms of Service set forth the conditions, procedures, and currency/revenue-sharing policies for using the Pi Network Mainnet blockchain-based Web3 storytelling platform provided by Deep Blue Sea (hereinafter referred to as the "Service").</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 2 (Payment Currency and Refund Policy)</h3>
+            <p>1. All story creation deposits, relay continuation entries, paid episode subscriptions, Blue Archive completed book access, and creator payouts within the Service operate on <b>Pi</b>, the native currency of the Pi Network Mainnet.</p>
+            <p>2. Depending on future platform development and ecosystem expansion, payment and reward methods may be expanded to include platform-linked tokens, which will be announced in advance.</p>
+            <p>3. Because digital content access is granted immediately upon completion of a payment on the Pi Network, approved and completed transactions are in principle non-cancelable and non-refundable. However, if a clear fault such as duplicate billing caused by a system error is verified, the administrator will review and process recovery or settlement.</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 3 (Story Relay Collective Intelligence Rules)</h3>
+            <p>1. <b>Opening Episode 1</b>: Creating the first chapter (Episode 1) by the host is <b>0 Pi (Free)</b>.</p>
+            <p>2. <b>5-Day Inactivity Rule</b>: If no continuation entry is submitted within 5 days after a relay is opened, the relay is automatically removed from the active list without penalty to the host.</p>
+            <p>3. <b>Continuation Entry Deposit</b>: From Episode 2 onward, any writer (including the original host) wishing to submit a continuation entry must stake a <b>1.0 Pi</b> deposit to ensure writing quality.</p>
+            <p>4. <b>100% Prize Pool Payout</b>: The platform deducts zero commission from the deposit prize pool and awards 100% of the pool to the reader-voted winner.</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 4 (Story Progression and Completion Logic)</h3>
+            <p>1. <b>Short Story Relay (5–10 Chs)</b>: Between Episodes 6 and 9, writers may select [Propose Story Completion], and the story concludes early if that entry wins the highest reader votes. Episode 10 is automatically designated as the "Final Round" where only ending manuscripts are submitted.</p>
+            <p>2. <b>Long Story Relay (10+ Chs)</b>: From Episode 10 onward, completion may be proposed in any episode and is determined autonomously by reader votes.</p>
+            <p>3. <b>Completion Authority</b>: Final completion of a Story Relay is decided solely by majority reader vote, never unilaterally by the host.</p>
+            <p>4. <b>Blue Archive Registration</b>: Completed works are categorized into completed Story Relays and completed Original Series, and are permanently preserved and made readable in the Blue Archive.</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 5 (Story Relay Reading and Voting Policy)</h3>
+            <p>Reading candidate submissions and voting on ongoing Story Relays are provided <b>completely free of charge</b> to all readers without paid passes or mandatory ads.</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 6 (Original Series Serialization, 95:5 Revenue Share &amp; Withdrawals)</h3>
+            <p>1. <b>Free Episode 1</b>: In Original Series (solo creator serialization), <b>Episode 1 is completely free</b> to lower the entry barrier for readers.</p>
+            <p>2. <b>Paid Episode Subscriptions</b>: From Episode 2 onward, each episode is priced at <b>0.1 Pi</b>. Once purchased, the episode can be re-read anytime across devices and browsers using the same account via server purchase verification.</p>
+            <p>3. <b>Revenue Split (95 : 5)</b>: <b>95% of paid episode revenue goes directly to the original creator</b>, and the remaining <b>5% is allocated as a platform operating fee</b>.</p>
+            <p>4. <b>How to Withdraw Earnings &amp; Network Transfer Fee</b>: Creators can check their accumulated earnings and request a <b>withdrawal directly in the Creator Studio</b> to receive Pi into their personal Pi wallet. When withdrawing, the <b>Pi blockchain network transfer fee (0.01 Pi) is borne separately by the withdrawing creator</b>. This is a standard blockchain network fee separate from the 5% platform operating fee.</p>
+            <p>5. <b>Original Series Completion</b>: Short Original Series (5–10 Chs) conclude when the creator selects completion between Episodes 6 and 9 or automatically upon reaching Episode 10. Long Original Series (10+ Chs) may be marked complete by the creator at any point from Episode 10 onward.</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 7 (Blue Archive Paid Access &amp; RWA/NFT 95:5 Revenue Share)</h3>
+            <p>1. <b>Blue Archive Access Revenue (95 : 5)</b>: Revenue generated from paid access to completed works in the Blue Archive is also distributed at a ratio of <b>95% to Creators (original authors or winning relay writers) : 5% Platform Operating Fee</b>.</p>
+            <p>2. <b>RWA/NFT Issuance &amp; Equity (95 : 5)</b>: Rights and revenues from IP expansion or future RWA/NFT issuance and trading of completed stories follow the exact same fair split of <b>95% Creator Share : 5% Platform Share</b>.</p>
+            <p>3. <b>Platform Operating Resources</b>: The 5% platform fee and bottom banner ad revenue fund server infrastructure, database maintenance, security management, and platform upgrades. (The 0.01 Pi blockchain transfer fee upon withdrawal in Creator Studio is borne by the withdrawing creator pursuant to Article 6.4.)</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 8 (Copyright Protection, Anti-Plagiarism &amp; Legal Liability)</h3>
+            <p>1. <b>Originality Warranty</b>: Users must publish only original works they personally created. Plagiarizing, unauthorized copying, scraping, or infringing upon another person's novel, webtoon, script, or copyrighted work—especially when serializing paid Original Series or Story Relays—is strictly prohibited.</p>
+            <div class="legal-box">
+                <p><b>[Legal Notice on Copyright Infringement &amp; Plagiarism]</b></p>
+                <ul>
+                    <li><b>Criminal Liability:</b> Under <b>Article 136(1)(1) of the Copyright Act of the Republic of Korea</b>, any person who infringes upon author's property rights or other property rights protected under the Act by reproduction, public transmission, distribution, or creation of derivative works (including plagiarism) may be punished by <b>imprisonment for up to 5 years or a fine of up to KRW 50 million (or both)</b>.</li>
+                    <li><b>Civil Liability &amp; Injunction:</b> Under <b>Articles 123 and 125 of the Copyright Act</b> (as well as international treaties such as the Berne Convention and DMCA), the copyright holder may seek an immediate injunction suspending publication and claim full <b>monetary damages</b>—including all Pi revenue earned through the infringing work.</li>
+                    <li><b>Immediate Takedown &amp; Settlement Freeze:</b> Upon receiving a valid copyright infringement notice or detecting clear plagiarism (including under <b>Article 44-2 of the Act on Promotion of Information and Communications Network Utilization and Information Protection</b>), the Service will immediately blind or delete the infringing chapters, <b>freeze any unsettled creator Pi earnings</b> pending legal resolution, permanently suspend the offending account, and cooperate with lawful requests from investigative authorities or courts.</li>
+                </ul>
+            </div>
+            <p>2. <b>Prohibited Conduct</b>: Illegal content, hate speech, defamation, extreme violence or explicit material, spam, and abnormal vote or payment manipulation are strictly prohibited.</p>
+            <p>3. <b>Sanctions</b>: Content accumulating reports or violating these Terms may be blinded or removed without prior notice, and violators may have their service access restricted or permanently revoked.</p>
+        </div>
+
+        <div class="section">
+            <h3>Article 9 (Service Changes, Disclaimer &amp; Governing Law)</h3>
+            <p>1. The Service may be updated in accordance with Pi Network Mainnet ecosystem policies and may be temporarily suspended due to force majeure such as network delays or maintenance.</p>
+            <p>2. The interpretation of these Terms and any disputes arising therefrom shall be governed by the laws of the Republic of Korea, with the court having jurisdiction over the platform operator's location serving as the exclusive court of first instance.</p>
+            <p>3. Inquiries regarding service use, copyright notices, or these Terms may be sent to <b>deepblueseapinet@gmail.com</b>.</p>
+        </div>
+    </div>
+
+    <!-- 2. KOREAN (한글) -->
+    <div id="lang-ko" class="lang-content" lang="ko">
+        <div class="update-date">시행일 및 최종 수정일: 2026년 12월 12일 (Ver 1.1 - Mainnet)</div>
+
+        <div class="section">
+            <h3>제 1 조 (목적)</h3>
+            <p>본 약관은 Deep Blue Sea(이하 "서비스")가 제공하는 Pi Network 메인넷 블록체인 기반 웹3 스토리텔링 플랫폼 서비스의 이용 조건, 절차 및 화폐·수익 배분 정책을 규정함을 목적으로 합니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 2 조 (결제 화폐 단위 및 환불 정책)</h3>
+            <p>1. 본 서비스 내 모든 스토리 개설 보증금, 이어쓰기 참가, 유료 회차 구독, 블루 아카이브 완결작 열람 및 창작자 정산은 파이 네트워크 메인넷 화폐인 <b>Pi</b>를 기반으로 작동합니다.</p>
+            <p>2. 향후 플랫폼의 개발 진척도 및 생태계 확장 로드맵에 따라, 결제 및 보상 수단은 플랫폼 연동 토큰 등으로 확장될 수 있으며 변경 시 사전 공지를 통해 안내합니다.</p>
+            <p>3. 블록체인 네트워크(Pi Network) 및 Pi SDK를 통해 승인·완료된 결제 트랜잭션은 디지털 콘텐츠 열람 권한이 즉시 부여되는 특성상 원칙적으로 취소 또는 환불이 제한됩니다. 단, 시스템 오류로 인한 중복 결제 등 명백한 귀책 사유가 확인된 경우 관리자 검증을 거쳐 복구 또는 정산 조치를 진행합니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 3 조 (스토리 릴레이 집단지성 규칙)</h3>
+            <p>1. <b>첫 화 개설</b>: 호스트의 첫 번째 챕터(1화) 개설은 <b>0 Pi (무료)</b>로 진행됩니다.</p>
+            <p>2. <b>5일 무반응 처리</b>: 릴레이 개설 후 5일 동안 이어쓰기 참가가 없을 경우 해당 릴레이는 목록에서 자동 제외되며 호스트에게 불이익은 발생하지 않습니다.</p>
+            <p>3. <b>이어쓰기 참가 보증금</b>: 2번째 챕터부터 참가를 원하는 작가(원작자 포함)는 품질 보증을 위해 <b>1.0 Pi</b>를 보증금으로 적립해야 합니다.</p>
+            <p>4. <b>상금 풀 100% 환원</b>: 플랫폼은 보증금 상금 풀에서 수수료를 일체 차감하지 않으며, 독자 투표 우승자에게 100% 승자독식 방식으로 지급합니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 4 조 (스토리 진행 및 완결 로직)</h3>
+            <p>1. <b>스토리 릴레이 단편 (5~10 Chs)</b>: 6화~9화 구간에서 작가는 [스토리 완결 제안]을 선택할 수 있으며 독자 투표 최다 득표 시 조기 완결됩니다. 10화는 자동으로 '최종 완결 라운드'로 지정되어 결말 원고만 제출됩니다.</p>
+            <p>2. <b>스토리 릴레이 장편 (10+ Chs)</b>: 10화 이후 모든 회차에서 완결 제안이 가능하며 독자 투표 결과에 따라 자율적으로 완결됩니다.</p>
+            <p>3. <b>완결 결정권</b>: 스토리 릴레이의 최종 완결 여부는 호스트의 독단이 아닌 독자 투표의 최다 득표 결과로만 결정됩니다.</p>
+            <p>4. <b>블루 아카이브 등록</b>: 완결된 작품은 스토리 릴레이 완결작과 오리지널 시리즈 완결작으로 구분되어 블루 아카이브에 영구 보존 및 열람 지원됩니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 5 조 (스토리 릴레이 열람 및 투표 정책)</h3>
+            <p>연재 중인 스토리 릴레이의 후보작 열람 및 투표 권한은 별도의 유료 패스나 광고 시청 없이 <b>모든 독자에게 완전 무료(Free)</b>로 제공됩니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 6 조 (오리지널 시리즈 연재, 95:5 수익 배분 및 출금 안내)</h3>
+            <p>1. <b>1화 무료 공개</b>: 창작자 단독 연재 공간인 오리지널 시리즈는 독자들의 진입 장벽을 낮추기 위해 <b>1화는 전면 무료</b>로 공개됩니다.</p>
+            <p>2. <b>유료 회차 구독</b>: 2화부터는 회차당 <b>0.1 Pi</b>의 유료 열람으로 운영되며, 한 번 결제가 완료된 회차는 서버 구매 이력 검증을 통해 동일 계정에서 기기·브라우저와 무관하게 재열람할 수 있습니다.</p>
+            <p>3. <b>수익 배분 비율 (95 : 5)</b>: 유료 회차 결제 매출의 <b>95%는 해당 시리즈의 원작자에게 귀속</b>되며, 나머지 <b>5%는 플랫폼 운영 수수료</b>로 배분됩니다.</p>
+            <p>4. <b>크리에이터 스튜디오 출금 및 네트워크 전송 수수료 안내</b>: 적립된 창작자 수익은 서비스 내 <b>[크리에이터 스튜디오]에서 출금</b> 신청을 통해 본인의 개인 Pi 지갑으로 직접 수령할 수 있습니다. 출금 시 Pi 블록체인 네트워크 자체에 지불하는 <b>전송 수수료(0.01 Pi)는 출금자(창작자)가 별도로 부담</b>하며, 이는 플랫폼 운영 수수료(5%)와는 무관한 블록체인 자체 전송 비용입니다.</p>
+            <p>5. <b>오리지널 완결 기준</b>: 단편 오리지널 시리즈(5~10 Chs)는 6화~9화 구간 내 작가의 완결 선택 또는 10화 도달 시 자동 완결 처리되며, 장편 오리지널 시리즈(10+ Chs)는 10화 이후 작가가 완결 시점을 선택할 수 있습니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 7 조 (블루 아카이브 유료 열람 및 RWA/NFT 95:5 수익 배분)</h3>
+            <p>1. <b>블루 아카이브 완결작 열람 수수료 (95 : 5)</b>: 완결 후 블루 아카이브에 등재된 스토리 릴레이 완결작 및 오리지널 시리즈 완결작의 유료 열람 시 발생하는 결제 매출 역시 <b>창작자(원작자 및 릴레이 우승 작가진) 95% : 플랫폼 운영 수수료 5%</b>의 비율로 배분됩니다.</p>
+            <p>2. <b>RWA/NFT 발행 및 지분 구조 (95 : 5)</b>: 완결된 스토리의 IP 및 향후 RWA/NFT 발행·거래로 발생하는 수익 및 권리 역시 <b>창작자 지분 95% : 플랫폼 지분 5%</b>의 동일한 원칙에 따라 공정하게 분배됩니다.</p>
+            <p>3. <b>배너 광고 및 플랫폼 운영 재원</b>: 플랫폼이 수취하는 5% 운영 수수료와 하단 배너 광고 수익은 서비스 서버 인프라, 데이터베이스 유지보수, 보안 관리 및 플랫폼 고도화 재원으로 사용됩니다. (크리에이터 스튜디오 출금 시 발생하는 0.01 Pi 블록체인 전송 수수료는 제6조 제4항에 따라 출금자가 부담합니다.)</p>
+        </div>
+
+        <div class="section">
+            <h3>제 8 조 (저작권 보호, 표절 금지 및 법적 책임)</h3>
+            <p>1. <b>창작물 독창성 보증</b>: 이용자는 본인이 직접 창작한 순수 원고만을 게시해야 합니다. 특히 오리지널 시리즈 유료 연재나 스토리 릴레이 참여 시 <b>타인의 소설·웹소설·웹툰·각본 등 저작물을 표절하거나 무단 복제·도용하여 게시하는 행위는 엄격히 금지</b>됩니다.</p>
+            <div class="legal-box">
+                <p><b>[저작권 침해 및 표절 행위에 대한 실제 법률 적용 안내]</b></p>
+                <ul>
+                    <li><b>형사 처벌 (대한민국 저작권법 제136조 제1항 제1호):</b> 타인의 저작재산권을 복제, 공중송신, 배포, 2차적저작물 작성(표절·무단 각색 포함) 등의 방법으로 침해한 자는 <b>5년 이하의 징역 또는 5천만원 이하의 벌금</b>에 처하거나 이를 병과할 수 있습니다.</li>
+                    <li><b>민사상 침해정지 및 손해배상 책임 (저작권법 제123조 및 제125조):</b> 원저작권자는 침해 게시물의 즉시 중단·삭제를 청구할 수 있으며, 표절·도용 작가가 해당 연재로 얻은 <b>유료 구독 수익(Pi) 전액 및 정신적·재산적 손해에 대한 민사상 손해배상</b>을 청구할 수 있습니다. (해외 저작물의 경우 베른 협약 및 DMCA 등 국제 저작권 규범이 동일하게 적용됩니다.)</li>
+                    <li><b>플랫폼의 즉시 조치 및 정산 보류 (정보통신망법 제44조의2):</b> 권리자의 침해 신고가 접수되거나 명백한 표절·도용 사실이 확인될 경우, 플랫폼은 해당 작품의 <b>즉시 블라인드·삭제, 미출금 정산금 지급 보류(동결), 계정 영구 이용정지</b> 조치를 취하며, 수사기관 및 법원의 적법한 요청 시 관련 접속·결제 기록을 제출할 수 있습니다.</li>
+                </ul>
+            </div>
+            <p>2. <b>기타 금지 행위</b>: 불법 정보, 혐오 표현, 명예훼손, 과도한 폭력·선정적 콘텐츠, 스팸 및 비정상적인 투표·결제 조작 행위는 엄격히 금지됩니다.</p>
+            <p>3. <b>제재 조치</b>: 신고 누적 또는 약관 위반이 확인된 게시물은 사전 통보 없이 블라인드 처리되거나 삭제될 수 있으며, 위반 이용자는 서비스 이용이 제한되거나 영구 차단될 수 있습니다.</p>
+        </div>
+
+        <div class="section">
+            <h3>제 9 조 (서비스의 변경, 면책 및 준거법)</h3>
+            <p>1. 본 서비스는 Pi Network 메인넷 생태계 정책 변화에 따라 업데이트될 수 있으며, 네트워크 지연·점검 등 불가항력적 사유로 일시 중단될 수 있습니다.</p>
+            <p>2. 본 약관의 해석 및 분쟁에 대해서는 대한민국 법률을 준거법으로 하며 플랫폼 운영자의 관할 법원을 전속 관할로 합니다.</p>
+            <p>3. 서비스 이용, 저작권 침해 신고 및 약관 관련 문의는 <b>deepblueseapinet@gmail.com</b>으로 접수할 수 있습니다.</p>
+        </div>
+    </div>
+
+    <!-- 3. CHINESE (中文) -->
+    <div id="lang-zh" class="lang-content" lang="zh">
+        <div class="update-date">生效及最后修订日期：2026年12月12日 (Ver 1.1 - Mainnet)</div>
+
+        <div class="section">
+            <h3>第 1 条（目的）</h3>
+            <p>本服务条款旨在规定 Deep Blue Sea（以下简称“本服务”）提供的基于 Pi Network 主网区块链的 Web3 故事创作平台的使用条件、流程以及代币与收益分配政策。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 2 条（支付货币与退款政策）</h3>
+            <p>1. 本服务内所有故事创建保证金、接龙参与、付费章节订阅、蓝海档案馆（Blue Archive）完结作品阅读及创作者结算均基于 Pi Network 主网货币 <b>Pi</b> 运行。</p>
+            <p>2. 根据未来平台开发进度及生态扩展规划，支付与奖励方式可能会扩展至平台关联代币，变更前将提前公告通知。</p>
+            <p>3. 由于通过 Pi Network 完成支付后会立即授予数字内容阅读权限，已批准并完成的交易原则上不可取消或退款。但若经核实存在因系统故障导致的重复扣款等明确平台责任，管理员核查后将进行恢复或结算处理。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 3 条（故事接龙集体智慧规则）</h3>
+            <p>1. <b>创建第一章</b>：发起人创建第 1 章的费用为 <b>0 Pi（免费）</b>。</p>
+            <p>2. <b>5 天无响应处理</b>：故事接龙创建后若 5 天内无人参与续写，该接龙将自动从列表中移除，且不会对发起人产生任何不利影响。</p>
+            <p>3. <b>续写参与保证金</b>：从第 2 章起，希望参与续写的作者（包括原作者）须质押 <b>1.0 Pi</b> 作为内容质量保证金。</p>
+            <p>4. <b>奖金池 100% 返还</b>：平台不从保证金奖金池中抽取任何佣金，全部 100% 发放给读者投票选出的优胜作者。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 4 条（故事推进与完结机制）</h3>
+            <p>1. <b>短篇故事接龙（5–10 章）</b>：第 6 至第 9 章期间，作者可选择【提议故事完结】，若获得读者最高票数则提前完结。第 10 章将自动设为“最终完结回合”，仅接收结局稿件。</p>
+            <p>2. <b>长篇故事接龙（10+ 章）</b>：第 10 章之后的任意章节均可提议完结，并由读者投票结果自主决定是否完结。</p>
+            <p>3. <b>完结决定权</b>：故事接龙的最终完结完全由读者投票最高得票结果决定，而非发起人单方面决定。</p>
+            <p>4. <b>蓝海档案馆收录</b>：完结作品将按故事接龙完结作与原创系列完结作分类，永久保存于蓝海档案馆供读者阅读。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 5 条（故事接龙阅读与投票政策）</h3>
+            <p>连载中的故事接龙候选章节阅读与投票权限向<b>所有读者完全免费开放</b>，无需购买通行证或观看强制广告。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 6 条（原创系列连载、95:5 收益分配及提现说明）</h3>
+            <p>1. <b>第 1 章免费公开</b>：创作者独立连载的原创系列中，<b>第 1 章完全免费</b>公开，以降低读者阅读门槛。</p>
+            <p>2. <b>付费章节订阅</b>：第 2 章起每章收费 <b>0.1 Pi</b>。单次购买完成后，同一账号可通过服务器购买记录验证，在任何设备或浏览器上随时重读。</p>
+            <p>3. <b>收益分配比例（95 : 5）</b>：付费章节订阅收入的 <b>95% 归原作者所有</b>，其余 <b>5% 作为平台运营服务费</b>。</p>
+            <p>4. <b>创作者工作室提现及区块链转账手续费说明</b>：创作者累计的收益可在服务内的<b>【创作者工作室（Creator Studio）】中申请提现</b>，直接转入个人 Pi 钱包。提现时需向 Pi 区块链网络支付的 <b>0.01 Pi 网络转账手续费由提现人（创作者）自行承担</b>，该费用为区块链网络本身收取的转账费，与 5% 平台运营费无关。</p>
+            <p>5. <b>原创完结标准</b>：短篇原创系列（5–10 章）在第 6 至第 9 章由作者选择完结或到达第 10 章时自动完结；长篇原创系列（10+ 章）自第 10 章起可由作者自行选择完结时机。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 7 条（蓝海档案馆付费阅读及 RWA/NFT 95:5 收益分配）</h3>
+            <p>1. <b>蓝海档案馆完结作阅读收益（95 : 5）</b>：收录于蓝海档案馆的完结作品产生付费阅读收入时，同样按照 <b>创作者（原作者及接龙优胜作者团队）95% : 平台运营费 5%</b> 的比例分配。</p>
+            <p>2. <b>RWA/NFT 发行与权益结构（95 : 5）</b>：完结故事的 IP 及未来 RWA/NFT 发行与交易产生的收益与权益，同样遵循 <b>创作者 95% : 平台 5%</b> 的公平分配原则。</p>
+            <p>3. <b>平台运营资金</b>：平台收取的 5% 运营费及底部横幅广告收入用于服务器基础设施、数据库维护、安全管理及平台升级。（在创作者工作室提现时产生的 0.01 Pi 区块链转账手续费依据第 6 条第 4 款由提现人承担。）</p>
+        </div>
+
+        <div class="section">
+            <h3>第 8 条（版权保护、严禁抄袭及法律责任）</h3>
+            <p>1. <b>原创性保证</b>：用户必须发布本人独立创作的原创稿件。在连载付费原创系列或参与故事接龙时，<b>严禁抄袭、剽窃、未经授权复制或盗用他人小说、漫画、剧本等受版权保护的作品</b>。</p>
+            <div class="legal-box">
+                <p><b>【关于侵犯著作权及抄袭行为的实际法律规定说明】</b></p>
+                <ul>
+                    <li><b>刑事责任（《大韩民国著作权法》第 136 条第 1 款第 1 项）：</b>以复制、信息网络传播、发行、改编创作演绎作品（包括抄袭与未经许可改编）等方式侵犯他人著作财产权的，可处 <b>5 年以下有期徒刑或 5,000 万韩元以下罚金</b>，亦可并处。</li>
+                    <li><b>民事停止侵害与损害赔偿责任（《著作权法》第 123 条及第 125 条）：</b>原著作权人有权要求立即停止侵害并删除侵权作品，并可要求抄袭者赔偿全部经济与精神损失——包括通过侵权作品获得的<b>全部 Pi 订阅收益</b>。（涉及国际作品时，同样适用《伯尔尼公约》及 DMCA 等国际版权法规。）</li>
+                    <li><b>平台立即下架与冻结结算（《信息通信网法》第 44 条之 2）：</b>一旦收到合法版权侵权投诉或核实存在明显抄袭行为，平台将立即对涉事内容执行<b>屏蔽或删除、冻结尚未提现的创作者 Pi 收益、永久封禁违规账号</b>，并依法配合司法或执法机构的调查取证请求。</li>
+                </ul>
+            </div>
+            <p>2. <b>其他禁止行为</b>：严禁发布违法信息、仇恨言论、诽谤内容、过度暴力或色情低俗内容、垃圾广告以及异常刷票或操纵支付的行为。</p>
+            <p>3. <b>违规处理</b>：累计被举报或确认违反本条款的内容可能在不事先通知的情况下被屏蔽或删除，违规用户将被限制或永久禁止使用本服务。</p>
+        </div>
+
+        <div class="section">
+            <h3>第 9 条（服务变更、免责声明及准据法）</h3>
+            <p>1. 本服务可能随 Pi Network 主网生态政策调整而更新，亦可能因网络延迟、系统维护等不可抗力原因暂时中断。</p>
+            <p>2. 本条款的解释及由此产生的争议均适用大韩民国法律，并以平台运营方所在地管辖法院为专属第一审管辖法院。</p>
+            <p>3. 有关服务使用、版权侵权通知及条款咨询，请联系：<b>deepblueseapinet@gmail.com</b>。</p>
+        </div>
+    </div>
+
+    <!-- 4. SPANISH (Español) -->
+    <div id="lang-es" class="lang-content" lang="es">
+        <div class="update-date">Fecha de entrada en vigor y última actualización: 12 de diciembre de 2026 (Ver 1.1 - Mainnet)</div>
+
+        <div class="section">
+            <h3>Artículo 1 (Objeto)</h3>
+            <p>Los presentes Términos de Servicio establecen las condiciones, procedimientos y políticas de moneda y reparto de ingresos para el uso de la plataforma de narrativa Web3 basada en la blockchain Mainnet de Pi Network proporcionada por Deep Blue Sea (en adelante, el "Servicio").</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 2 (Moneda de Pago y Política de Reembolso)</h3>
+            <p>1. Todos los depósitos de creación de historias, participaciones de continuación, suscripciones a episodios de pago, acceso a obras finalizadas en Blue Archive y liquidaciones a creadores funcionan con <b>Pi</b>, la moneda nativa de Pi Network Mainnet.</p>
+            <p>2. Según el desarrollo futuro de la plataforma y la expansión del ecosistema, los métodos de pago y recompensa podrán ampliarse a tokens vinculados a la plataforma, lo cual se anunciará con antelación.</p>
+            <p>3. Dado que el acceso al contenido digital se otorga de inmediato tras completar el pago en Pi Network, las transacciones aprobadas y completadas no son cancelables ni reembolsables por principio. No obstante, si se verifica un error claro del sistema como un cobro duplicado, el administrador procederá a su revisión y restitución.</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 3 (Reglas de Inteligencia Colectiva de Story Relay)</h3>
+            <p>1. <b>Apertura del Episodio 1</b>: La creación del primer capítulo (Episodio 1) por parte del anfitrión es de <b>0 Pi (Gratis)</b>.</p>
+            <p>2. <b>Regla de 5 días sin actividad</b>: Si no se registra ninguna participación en los 5 días posteriores a la apertura de un relevo, este se retirará automáticamente de la lista activa sin penalización para el anfitrión.</p>
+            <p>3. <b>Depósito de participación</b>: A partir del Episodio 2, todo escritor (incluido el autor original) que desee presentar una continuación deberá depositar <b>1.0 Pi</b> como garantía de calidad.</p>
+            <p>4. <b>Reembolso del 100% del pozo</b>: La plataforma no deduce ninguna comisión del pozo de depósitos y entrega el 100% al ganador elegido por votación de los lectores.</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 4 (Progresión y Finalización de Historias)</h3>
+            <p>1. <b>Story Relay Corto (5–10 Caps.)</b>: Entre los episodios 6 y 9, los escritores pueden marcar [Proponer finalización de historia], concluyendo anticipadamente si obtienen la mayoría de votos. El Episodio 10 se designa automáticamente como "Ronda Final" para manuscritos de desenlace.</p>
+            <p>2. <b>Story Relay Largo (10+ Caps.)</b>: A partir del Episodio 10, se puede proponer la finalización en cualquier capítulo, decidiéndose mediante votación de los lectores.</p>
+            <p>3. <b>Autoridad de cierre</b>: La finalización de un Story Relay se decide exclusivamente por la mayoría de votos de los lectores, nunca de forma unilateral por el anfitrión.</p>
+            <p>4. <b>Registro en Blue Archive</b>: Las obras finalizadas se clasifican en Story Relays finalizados y Series Originales finalizadas, conservándose de forma permanente en Blue Archive.</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 5 (Política de Lectura y Votación en Story Relay)</h3>
+            <p>La lectura de propuestas candidatas y la votación en los Story Relays en curso son <b>completamente gratuitas</b> para todos los lectores, sin pases de pago ni anuncios obligatorios.</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 6 (Series Originales, Reparto 95:5 y Retiros)</h3>
+            <p>1. <b>Episodio 1 Gratuito</b>: En las Series Originales (publicación individual del creador), el <b>Episodio 1 es totalmente gratuito</b> para facilitar el acceso de los lectores.</p>
+            <p>2. <b>Suscripción a Episodios de Pago</b>: A partir del Episodio 2, cada episodio tiene un costo de <b>0.1 Pi</b>. Una vez adquirido, puede releerse en cualquier dispositivo o navegador con la misma cuenta mediante verificación en el servidor.</p>
+            <p>3. <b>Distribución de Ingresos (95 : 5)</b>: El <b>95% de los ingresos por episodios de pago corresponde al creador original</b> y el <b>5% restante se destina a gastos operativos de la plataforma</b>.</p>
+            <p>4. <b>Retiros en Creator Studio y Tarifa de Red</b>: Los creadores pueden consultar sus ingresos acumulados y solicitar un <b>retiro directamente en Creator Studio</b> hacia su billetera personal de Pi. Al retirar, la <b>tarifa de transferencia de la red blockchain de Pi (0.01 Pi) corre por cuenta del creador que realiza el retiro</b>. Esta tarifa pertenece exclusivamente a la red blockchain y es independiente de la comisión operativa del 5%.</p>
+            <p>5. <b>Criterios de Finalización</b>: Las Series Originales cortas (5–10 Caps.) finalizan cuando el autor elige concluirlas entre los episodios 6 y 9 o automáticamente al llegar al Episodio 10. Las Series Originales largas (10+ Caps.) pueden darse por finalizadas por el autor a partir del Episodio 10.</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 7 (Lectura en Blue Archive y Reparto 95:5 en RWA/NFT)</h3>
+            <p>1. <b>Ingresos de Blue Archive (95 : 5)</b>: Los ingresos generados por la lectura de pago de obras finalizadas en Blue Archive también se distribuyen en proporción de <b>95% para los Creadores (autores originales o ganadores del relevo) : 5% para la Plataforma</b>.</p>
+            <p>2. <b>Emisión y Participación RWA/NFT (95 : 5)</b>: Los derechos e ingresos derivados de la propiedad intelectual y futuras emisiones o transacciones RWA/NFT de historias finalizadas siguen la misma proporción justa de <b>95% Creadores : 5% Plataforma</b>.</p>
+            <p>3. <b>Recursos Operativos</b>: El 5% de tarifa operativa y los ingresos por banners inferiores financian servidores, bases de datos, seguridad y mejoras del Servicio. (La tarifa de red blockchain de 0.01 Pi al retirar en Creator Studio la asume el creador conforme al Artículo 6.4.)</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 8 (Protección de Derechos de Autor, Prohibición de Plagio y Responsabilidad Legal)</h3>
+            <p>1. <b>Garantía de Originalidad</b>: Los usuarios deben publicar únicamente obras originales de su propia autoría. Queda estrictamente prohibido <b>plagiar, copiar sin autorización o usurpar novelas, webtoons, guiones u obras protegidas de terceros</b>, especialmente en Series Originales de pago o Story Relays.</p>
+            <div class="legal-box">
+                <p><b>[Aviso Legal sobre Infracción de Derechos de Autor y Plagio]</b></p>
+                <ul>
+                    <li><b>Responsabilidad Penal:</b> Conforme al <b>Artículo 136(1)(1) de la Ley de Derechos de Autor de la República de Corea</b>, quien infrinja derechos patrimoniales de autor mediante reproducción, transmisión pública, distribución o creación de obras derivadas (incluido el plagio) podrá ser sancionado con <b>pena de prisión de hasta 5 años o multa de hasta 50 millones de KRW (o ambas)</b>.</li>
+                    <li><b>Responsabilidad Civil e Indemnización:</b> Conforme a los <b>Artículos 123 y 125 de la Ley de Derechos de Autor</b> (así como el Convenio de Berna y la DMCA), el titular de los derechos podrá exigir el cese inmediato de la publicación y reclamar <b>indemnización íntegra por daños y perjuicios</b>, incluida la totalidad de los ingresos en Pi obtenidos mediante la obra plagiada.</li>
+                    <li><b>Retirada Inmediata y Congelación de Pagos:</b> Ante una notificación válida de infracción o detección de plagio manifiesto (incluso bajo el <b>Artículo 44-2 de la Ley de Redes de Información y Comunicaciones</b>), el Servicio bloqueará o eliminará de inmediato los capítulos infractores, <b>congelará los ingresos en Pi pendientes de retiro</b>, suspenderá permanentemente la cuenta infractora y cooperará con autoridades judiciales o de investigación.</li>
+                </ul>
+            </div>
+            <p>2. <b>Conductas Prohibidas</b>: Se prohíbe el contenido ilegal, discurso de odio, difamación, violencia extrema o contenido explícito, spam y manipulación irregular de votos o pagos.</p>
+            <p>3. <b>Sanciones</b>: Las publicaciones que acumulen denuncias o infrinjan estos Términos podrán ser ocultadas o eliminadas sin previo aviso, y las cuentas infractoras podrán ser suspendidas permanentemente.</p>
+        </div>
+
+        <div class="section">
+            <h3>Artículo 9 (Modificaciones, Exención de Responsabilidad y Ley Aplicable)</h3>
+            <p>1. El Servicio podrá actualizarse conforme a las políticas del ecosistema Pi Network Mainnet y suspenderse temporalmente por causas de fuerza mayor como mantenimiento o retrasos de red.</p>
+            <p>2. La interpretación de estos Términos y cualquier controversia se regirán por las leyes de la República de Corea, sometiéndose a la jurisdicción exclusiva del tribunal competente del domicilio del operador.</p>
+            <p>3. Para consultas sobre el servicio, notificaciones de derechos de autor o estos Términos, escriba a <b>deepblueseapinet@gmail.com</b>.</p>
+        </div>
+    </div>
+
+    <!-- 5. VIETNAMESE (Tiếng Việt) -->
+    <div id="lang-vi" class="lang-content" lang="vi">
+        <div class="update-date">Ngày có hiệu lực &amp; cập nhật lần cuối: 12 tháng 12, 2026 (Ver 1.1 - Mainnet)</div>
+
+        <div class="section">
+            <h3>Điều 1 (Mục đích)</h3>
+            <p>Điều khoản dịch vụ này quy định các điều kiện, quy trình và chính sách tiền tệ/chia sẻ doanh thu khi sử dụng nền tảng sáng tác truyện Web3 trên blockchain Pi Network Mainnet do Deep Blue Sea (sau đây gọi là "Dịch vụ") cung cấp.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 2 (Đơn vị tiền tệ thanh toán và Chính sách hoàn tiền)</h3>
+            <p>1. Mọi khoản đặt cọc mở truyện, tham gia viết tiếp, đăng ký đọc chương trả phí, mở khóa tác phẩm hoàn thành tại Blue Archive và thanh toán cho tác giả đều sử dụng đồng <b>Pi</b> của Pi Network Mainnet.</p>
+            <p>2. Tùy theo tiến độ phát triển nền tảng và mở rộng hệ sinh thái trong tương lai, phương thức thanh toán và thưởng có thể được mở rộng sang token liên kết của nền tảng và sẽ được thông báo trước.</p>
+            <p>3. Do quyền truy cập nội dung số được cấp ngay sau khi hoàn tất thanh toán trên Pi Network, các giao dịch đã được phê duyệt và hoàn tất về nguyên tắc không thể hủy hoặc hoàn tiền. Tuy nhiên, nếu xác minh được lỗi rõ ràng từ hệ thống như thanh toán trùng lặp, quản trị viên sẽ kiểm tra và xử lý khôi phục.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 3 (Quy tắc Trí tuệ Tập thể Story Relay)</h3>
+            <p>1. <b>Mở Chương 1</b>: Phí tạo chương đầu tiên (Chương 1) của người khởi xướng là <b>0 Pi (Miễn phí)</b>.</p>
+            <p>2. <b>Quy tắc 5 ngày không phản hồi</b>: Nếu sau 5 ngày kể từ khi mở truyện tiếp sức mà không có người tham gia viết tiếp, truyện sẽ tự động được gỡ khỏi danh sách đang hoạt động mà không gây bất lợi cho người khởi xướng.</p>
+            <p>3. <b>Tiền đặt cọc viết tiếp</b>: Từ Chương 2 trở đi, tác giả muốn gửi bản thảo viết tiếp (bao gồm cả tác giả gốc) phải đặt cọc <b>1.0 Pi</b> để đảm bảo chất lượng nội dung.</p>
+            <p>4. <b>Hoàn trả 100% quỹ thưởng</b>: Nền tảng không khấu trừ bất kỳ khoản phí hoa hồng nào từ quỹ tiền cọc và trao 100% quỹ thưởng cho tác giả thắng bình chọn của độc giả.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 4 (Tiến trình truyện và Cơ chế hoàn thành)</h3>
+            <p>1. <b>Story Relay Ngắn hạn (5–10 Chương)</b>: Từ Chương 6 đến Chương 9, tác giả có thể chọn [Đề xuất kết thúc truyện]; truyện sẽ hoàn thành sớm nếu bản thảo đó đạt số phiếu cao nhất. Chương 10 tự động là "Vòng kết thúc cuối cùng" chỉ nhận bản thảo cái kết.</p>
+            <p>2. <b>Story Relay Dài hạn (10+ Chương)</b>: Từ Chương 10 trở đi, có thể đề xuất kết thúc ở bất kỳ chương nào và do phiếu bầu của độc giả quyết định.</p>
+            <p>3. <b>Quyền quyết định kết thúc</b>: Việc hoàn thành Story Relay chỉ được quyết định bởi kết quả phiếu bầu cao nhất của độc giả, không do người khởi xướng tự ý quyết định.</p>
+            <p>4. <b>Lưu trữ tại Blue Archive</b>: Tác phẩm hoàn thành được phân loại thành Story Relay hoàn thành và Original Series hoàn thành, được lưu giữ vĩnh viễn tại Blue Archive.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 5 (Chính sách đọc và bình chọn Story Relay)</h3>
+            <p>Quyền đọc các bản thảo ứng cử và bình chọn trong Story Relay đang sáng tác được cung cấp <b>hoàn toàn miễn phí</b> cho mọi độc giả mà không cần mua vé hay xem quảng cáo bắt buộc.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 6 (Sáng tác Original Series, Chia sẻ doanh thu 95:5 &amp; Rút tiền)</h3>
+            <p>1. <b>Miễn phí Chương 1</b>: Tại không gian sáng tác độc lập Original Series, <b>Chương 1 được mở miễn phí hoàn toàn</b> nhằm giảm rào cản tiếp cận cho độc giả.</p>
+            <p>2. <b>Đăng ký chương trả phí</b>: Từ Chương 2 trở đi, mỗi chương có phí đọc là <b>0.1 Pi</b>. Sau khi thanh toán thành công, tài khoản đó có thể đọc lại mọi lúc trên mọi thiết bị và trình duyệt thông qua xác thực lịch sử trên máy chủ.</p>
+            <p>3. <b>Tỷ lệ chia sẻ doanh thu (95 : 5)</b>: <b>95% doanh thu từ chương trả phí thuộc về tác giả gốc</b>, và <b>5% còn lại là phí vận hành nền tảng</b>.</p>
+            <p>4. <b>Rút tiền tại Creator Studio &amp; Phí chuyển mạng Blockchain</b>: Tác giả có thể kiểm tra số dư tích lũy và yêu cầu <b>rút tiền trực tiếp tại Creator Studio</b> về ví Pi cá nhân của mình. Khi thực hiện rút tiền, <b>phí giao dịch mạng blockchain Pi (0.01 Pi) do người rút (tác giả) tự chi trả</b>. Đây là phí mạng lưới blockchain riêng biệt, không liên quan đến phí vận hành 5% của nền tảng.</p>
+            <p>5. <b>Tiêu chuẩn hoàn thành Original Series</b>: Truyện ngắn (5–10 Chương) hoàn thành khi tác giả chọn kết thúc trong khoảng Chương 6–9 hoặc tự động hoàn thành khi đạt Chương 10. Truyện dài (10+ Chương) có thể được tác giả chọn kết thúc bất kỳ lúc nào từ Chương 10 trở đi.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 7 (Đọc trả phí Blue Archive &amp; Chia sẻ doanh thu RWA/NFT 95:5)</h3>
+            <p>1. <b>Doanh thu đọc tác phẩm tại Blue Archive (95 : 5)</b>: Doanh thu phát sinh từ việc mở khóa đọc trả phí các tác phẩm hoàn thành trên Blue Archive cũng được chia theo tỷ lệ <b>95% cho Tác giả (tác giả gốc hoặc nhóm tác giả thắng giải tiếp sức) : 5% Phí vận hành nền tảng</b>.</p>
+            <p>2. <b>Phát hành và Quyền lợi RWA/NFT (95 : 5)</b>: Quyền sở hữu trí tuệ và doanh thu từ việc phát hành, giao dịch RWA/NFT của các tác phẩm hoàn thành trong tương lai cũng tuân theo nguyên tắc công bằng <b>95% Tác giả : 5% Nền tảng</b>.</p>
+            <p>3. <b>Nguồn lực vận hành nền tảng</b>: Phí vận hành 5% và doanh thu quảng cáo biểu ngữ phía dưới được dùng cho hạ tầng máy chủ, bảo trì cơ sở dữ liệu, bảo mật và nâng cấp nền tảng. (Phí mạng blockchain 0.01 Pi khi rút tiền tại Creator Studio do người rút chịu theo Điều 6.4.)</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 8 (Bảo vệ bản quyền, Cấm đạo văn &amp; Trách nhiệm pháp lý)</h3>
+            <p>1. <b>Cam kết tính nguyên bản</b>: Người dùng chỉ được đăng tải tác phẩm do chính mình trực tiếp sáng tác. Đặc biệt khi đăng tải Original Series trả phí hoặc tham gia Story Relay, <b>nghiêm cấm mọi hành vi đạo văn, sao chép trái phép hoặc chiếm đoạt tiểu thuyết, truyện tranh, kịch bản hay tác phẩm có bản quyền của người khác</b>.</p>
+            <div class="legal-box">
+                <p><b>[Thông báo Pháp lý về Vi phạm Bản quyền và Đạo văn]</b></p>
+                <ul>
+                    <li><b>Trách nhiệm Hình sự:</b> Theo <b>Điều 136 Khoản 1 Điểm 1 Luật Bản quyền Hàn Quốc</b>, bất kỳ cá nhân nào xâm phạm quyền tài sản tác giả thông qua việc sao chép, truyền đạt công cộng, phân phối hoặc tạo tác phẩm phái sinh (bao gồm đạo văn, phóng tác trái phép) có thể bị phạt <b>tù đến 5 năm hoặc phạt tiền đến 50 triệu KRW (hoặc cả hai)</b>.</li>
+                    <li><b>Trách nhiệm Dân sự &amp; Bồi thường thiệt hại:</b> Theo <b>Điều 123 và Điều 125 Luật Bản quyền</b> (cũng như Công ước Berne và DMCA quốc tế), chủ sở hữu bản quyền có quyền yêu cầu đình chỉ ngay việc phát hành và đòi <b>bồi thường toàn bộ thiệt hại</b>—bao gồm toàn bộ doanh thu Pi thu được từ tác phẩm vi phạm.</li>
+                    <li><b>Gỡ bỏ ngay lập tức &amp; Đóng băng thanh toán:</b> Khi nhận được thông báo vi phạm bản quyền hợp lệ hoặc phát hiện hành vi đạo văn rõ ràng (bao gồm theo <b>Điều 44-2 Luật Mạng Thông tin và Truyền thông</b>), Dịch vụ sẽ ngay lập tức ẩn hoặc xóa các chương vi phạm, <b>đóng băng số dư Pi chưa rút của tác giả</b> để chờ giải quyết pháp lý, khóa vĩnh viễn tài khoản vi phạm và phối hợp với cơ quan điều tra hoặc tòa án có thẩm quyền.</li>
+                </ul>
+            </div>
+            <p>2. <b>Hành vi bị nghiêm cấm khác</b>: Nghiêm cấm nội dung bất hợp pháp, ngôn từ thù ghét, phỉ báng, bạo lực hoặc khiêu dâm quá mức, thư rác và thao túng bình chọn hoặc thanh toán bất thường.</p>
+            <p>3. <b>Chế tài xử lý</b>: Nội dung bị báo cáo nhiều lần hoặc vi phạm Điều khoản có thể bị ẩn hoặc xóa mà không cần báo trước, và tài khoản vi phạm có thể bị hạn chế hoặc khóa vĩnh viễn.</p>
+        </div>
+
+        <div class="section">
+            <h3>Điều 9 (Thay đổi dịch vụ, Miễn trừ trách nhiệm &amp; Luật áp dụng)</h3>
+            <p>1. Dịch vụ có thể được cập nhật theo chính sách hệ sinh thái Pi Network Mainnet và có thể tạm ngưng do sự cố bất khả kháng như nghẽn mạng hoặc bảo trì hệ thống.</p>
+            <p>2. Việc giải thích Điều khoản này và mọi tranh chấp phát sinh sẽ được điều chỉnh bởi pháp luật Hàn Quốc, với tòa án có thẩm quyền tại nơi đặt trụ sở của đơn vị vận hành nền tảng là tòa án xét xử sơ thẩm độc quyền.</p>
+            <p>3. Mọi thắc mắc về việc sử dụng dịch vụ, khiếu nại bản quyền hoặc Điều khoản này vui lòng gửi về <b>deepblueseapinet@gmail.com</b>.</p>
+        </div>
+    </div>
+
+    <!-- 6. INDONESIAN (Bahasa Indonesia) -->
+    <div id="lang-id" class="lang-content" lang="id">
+        <div class="update-date">Tanggal Berlaku &amp; Pembaruan Terakhir: 12 Desember 2026 (Ver 1.1 - Mainnet)</div>
+
+        <div class="section">
+            <h3>Pasal 1 (Tujuan)</h3>
+            <p>Ketentuan Layanan ini mengatur syarat, prosedur, serta kebijakan mata uang dan pembagian pendapatan dalam penggunaan platform penceritaan Web3 berbasis blockchain Pi Network Mainnet yang disediakan oleh Deep Blue Sea (selanjutnya disebut "Layanan").</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 2 (Mata Uang Pembayaran dan Kebijakan Pengembalian Dana)</h3>
+            <p>1. Seluruh deposit pembuatan cerita, partisipasi lanjutan, langganan episode berbayar, akses karya tamat di Blue Archive, serta penyelesaian pembayaran kreator menggunakan <b>Pi</b>, mata uang resmi Pi Network Mainnet.</p>
+            <p>2. Seiring perkembangan platform dan perluasan ekosistem di masa mendatang, metode pembayaran dan imbalan dapat diperluas ke token yang terhubung dengan platform dan akan diumumkan sebelumnya.</p>
+            <p>3. Karena akses konten digital langsung diberikan setelah pembayaran selesai di Pi Network, transaksi yang telah disetujui dan selesai pada prinsipnya tidak dapat dibatalkan atau dikembalikan. Namun, jika terbukti terjadi kesalahan sistem yang jelas seperti pembayaran ganda, administrator akan memverifikasi dan memproses pemulihan.</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 3 (Aturan Kecerdasan Kolektif Story Relay)</h3>
+            <p>1. <b>Pembukaan Episode 1</b>: Pembuatan bab pertama (Episode 1) oleh pembuat cerita dikenakan biaya <b>0 Pi (Gratis)</b>.</p>
+            <p>2. <b>Aturan 5 Hari Tanpa Aktivitas</b>: Jika tidak ada peserta lanjutan dalam waktu 5 hari setelah relay dibuka, relay tersebut otomatis dihapus dari daftar aktif tanpa penalti bagi pembuatnya.</p>
+            <p>3. <b>Deposit Partisipasi Lanjutan</b>: Mulai Episode 2 dan seterusnya, penulis (termasuk penulis asli) yang ingin mengirimkan naskah lanjutan wajib menyetor deposit <b>1.0 Pi</b> sebagai jaminan kualitas.</p>
+            <p>4. <b>Pengembalian 100% Dana Hadiah</b>: Platform tidak memotong komisi apa pun dari kumpulan dana deposit dan menyerahkan 100% kepada pemenang berdasarkan voting pembaca.</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 4 (Alur Cerita dan Logika Penyelesaian)</h3>
+            <p>1. <b>Story Relay Pendek (5–10 Bab)</b>: Pada Episode 6 hingga 9, penulis dapat memilih [Usulkan Penyelesaian Cerita], dan cerita akan tamat lebih awal jika memperoleh suara pembaca terbanyak. Episode 10 otomatis ditetapkan sebagai "Babak Final" khusus naskah penutup.</p>
+            <p>2. <b>Story Relay Panjang (10+ Bab)</b>: Mulai Episode 10 ke atas, penyelesaian dapat diusulkan di bab mana pun dan ditentukan secara mandiri oleh hasil voting pembaca.</p>
+            <p>3. <b>Wewenang Penentuan Tamat</b>: Penyelesaian akhir Story Relay sepenuhnya ditentukan oleh perolehan suara terbanyak pembaca, bukan keputusan sepihak pembuat cerita.</p>
+            <p>4. <b>Pendaftaran Blue Archive</b>: Karya yang telah tamat dikategorikan menjadi Story Relay tamat dan Serial Orisinal tamat, serta disimpan secara permanen di Blue Archive.</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 5 (Kebijakan Membaca dan Voting Story Relay)</h3>
+            <p>Akses membaca naskah kandidat dan memberikan suara pada Story Relay yang sedang berlangsung disediakan <b>sepenuhnya gratis</b> bagi semua pembaca tanpa tiket berbayar maupun iklan wajib.</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 6 (Serialisasi Serial Orisinal, Bagi Hasil 95:5 &amp; Penarikan Dana)</h3>
+            <p>1. <b>Episode 1 Gratis</b>: Pada ruang serialisasi mandiri Serial Orisinal, <b>Episode 1 dibuka sepenuhnya gratis</b> untuk memudahkan pembaca mulai membaca.</p>
+            <p>2. <b>Langganan Episode Berbayar</b>: Mulai Episode 2 ke atas, setiap episode dikenakan tarif <b>0.1 Pi</b>. Setelah pembayaran selesai, episode tersebut dapat dibaca ulang kapan saja di berbagai perangkat dan browser menggunakan akun yang sama melalui verifikasi riwayat server.</p>
+            <p>3. <b>Rasio Pembagian Pendapatan (95 : 5)</b>: <b>95% dari pendapatan episode berbayar menjadi hak kreator asli</b>, sedangkan <b>5% sisanya dialokasikan sebagai biaya operasional platform</b>.</p>
+            <p>4. <b>Penarikan Dana di Creator Studio &amp; Biaya Transfer Jaringan</b>: Kreator dapat memeriksa saldo pendapatan yang terkumpul dan mengajukan <b>penarikan dana langsung di Creator Studio</b> ke dompet Pi pribadi mereka. Saat melakukan penarikan, <b>biaya transfer jaringan blockchain Pi (0.01 Pi) ditanggung secara terpisah oleh kreator yang menarik dana</b>. Biaya ini merupakan biaya jaringan blockchain itu sendiri dan terpisah dari biaya operasional platform sebesar 5%.</p>
+            <p>5. <b>Kriteria Tamat Serial Orisinal</b>: Serial Orisinal pendek (5–10 Bab) tamat ketika kreator memilih penyelesaian antara Episode 6 dan 9 atau otomatis tamat saat mencapai Episode 10. Serial Orisinal panjang (10+ Bab) dapat ditandai tamat oleh kreator kapan saja mulai Episode 10 ke atas.</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 7 (Akses Berbayar Blue Archive &amp; Bagi Hasil RWA/NFT 95:5)</h3>
+            <p>1. <b>Pendapatan Akses Blue Archive (95 : 5)</b>: Pendapatan dari akses berbayar karya tamat di Blue Archive juga dibagikan dengan rasio <b>95% untuk Kreator (penulis asli atau tim pemenang relay) : 5% Biaya Operasional Platform</b>.</p>
+            <p>2. <b>Penerbitan dan Kepemilikan RWA/NFT (95 : 5)</b>: Hak kekayaan intelektual serta pendapatan dari penerbitan dan perdagangan RWA/NFT atas cerita yang telah tamat di masa mendatang mengikuti prinsip adil yang sama, yaitu <b>95% Bagian Kreator : 5% Bagian Platform</b>.</p>
+            <p>3. <b>Sumber Daya Operasional Platform</b>: Biaya operasional 5% dan pendapatan iklan spanduk bawah digunakan untuk infrastruktur server, pemeliharaan basis data, keamanan, dan pengembangan platform. (Biaya transfer blockchain 0.01 Pi saat penarikan di Creator Studio ditanggung oleh kreator sesuai Pasal 6.4.)</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 8 (Perlindungan Hak Cipta, Larangan Plagiarisme &amp; Tanggung Jawab Hukum)</h3>
+            <p>1. <b>Jaminan Orisinalitas</b>: Pengguna wajib hanya menerbitkan naskah asli hasil karya sendiri. Khususnya saat menerbitkan Serial Orisinal berbayar atau mengikuti Story Relay, <b>dilarang keras melakukan plagiarisme, penyalinan tanpa izin, atau pembajakan atas novel, webtoon, naskah, maupun karya berhak cipta milik pihak lain</b>.</p>
+            <div class="legal-box">
+                <p><b>[Pemberitahuan Hukum tentang Pelanggaran Hak Cipta &amp; Plagiarisme]</b></p>
+                <ul>
+                    <li><b>Tanggung Jawab Pidana:</b> Berdasarkan <b>Pasal 136 Ayat (1) Angka 1 Undang-Undang Hak Cipta Republik Korea</b>, setiap orang yang melanggar hak ekonomi pencipta melalui penggandaan, transmisi publik, distribusi, atau pembuatan karya turunan (termasuk plagiarisme dan adaptasi tanpa izin) dapat dipidana dengan <b>penjara paling lama 5 tahun atau denda paling banyak KRW 50 juta (atau keduanya)</b>.</li>
+                    <li><b>Tanggung Jawab Perdata &amp; Ganti Rugi:</b> Berdasarkan <b>Pasal 123 dan Pasal 125 Undang-Undang Hak Cipta</b> (serta perjanjian internasional seperti Konvensi Bern dan DMCA), pemegang hak cipta berhak menuntut penghentian segera atas publikasi tersebut serta menuntut <b>ganti rugi penuh</b>—termasuk seluruh pendapatan Pi yang diperoleh dari karya hasil plagiarisme tersebut.</li>
+                    <li><b>Penghapusan Segera &amp; Pembekuan Saldo:</b> Apabila diterima laporan pelanggaran hak cipta yang sah atau ditemukan bukti plagiarisme yang jelas (termasuk berdasarkan <b>Pasal 44-2 Undang-Undang Jaringan Informasi dan Komunikasi</b>), Layanan akan segera memblokir atau menghapus bab yang melanggar, <b>membekukan saldo pendapatan Pi kreator yang belum ditarik</b> selama proses hukum berlangsung, menangguhkan akun pelanggar secara permanen, serta bekerja sama dengan aparat penegak hukum atau pengadilan.</li>
+                </ul>
+            </div>
+            <p>2. <b>Tindakan Terlarang Lainnya</b>: Konten ilegal, ujaran kebencian, pencemaran nama baik, kekerasan ekstrem atau konten vulgar, spam, serta manipulasi voting atau pembayaran secara tidak wajar dilarang keras.</p>
+            <p>3. <b>Sanksi</b>: Konten yang menerima akumulasi laporan atau melanggar Ketentuan ini dapat disembunyikan atau dihapus tanpa pemberitahuan sebelumnya, dan pengguna yang melanggar dapat dibatasi atau diblokir secara permanen.</p>
+        </div>
+
+        <div class="section">
+            <h3>Pasal 9 (Perubahan Layanan, Penafian &amp; Hukum yang Berlaku)</h3>
+            <p>1. Layanan ini dapat diperbarui sesuai kebijakan ekosistem Pi Network Mainnet dan dapat dihentikan sementara karena keadaan kahar seperti gangguan jaringan atau pemeliharaan sistem.</p>
+            <p>2. Penafsiran Ketentuan ini serta setiap sengketa yang timbul tunduk pada hukum Republik Korea, dengan pengadilan yang berwenang di wilayah domisili operator platform sebagai pengadilan tingkat pertama yang eksklusif.</p>
+            <p>3. Pertanyaan terkait penggunaan layanan, laporan pelanggaran hak cipta, maupun Ketentuan ini dapat dikirimkan ke <b>deepblueseapinet@gmail.com</b>.</p>
+        </div>
+    </div>
+
+    <script>
+        const SUPPORTED_LANGS = ['en', 'ko', 'zh', 'es', 'vi', 'id'];
+
+        function normalizeLang(raw) {
+            if (!raw) return 'en';
+            const lower = String(raw).toLowerCase().trim();
+            if (lower.startsWith('ko') || lower === 'kr') return 'ko';
+            if (lower.startsWith('zh') || lower === 'cn' || lower === 'tw') return 'zh';
+            if (lower.startsWith('es')) return 'es';
+            if (lower.startsWith('vi') || lower === 'vn') return 'vi';
+            if (lower.startsWith('id') || lower === 'in') return 'id';
+            if (lower.startsWith('en') || lower === 'us') return 'en';
+            return SUPPORTED_LANGS.includes(lower) ? lower : 'en';
+        }
+
+        function setLang(lang) {
+            const target = normalizeLang(lang);
+            document.documentElement.lang = target;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === target);
+            });
+            document.querySelectorAll('.lang-content').forEach(box => {
+                box.classList.toggle('active', box.id === 'lang-' + target);
+            });
+            try {
+                localStorage.setItem('dbs_legal_lang', target);
+            } catch (e) {}
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        (function initLang() {
+            const params = new URLSearchParams(window.location.search);
+            const qLang = params.get('lang');
+            if (qLang) {
+                setLang(qLang);
+                return;
+            }
+            setLang('en');
+        })();
+    </script>
+</body>
+</html>
