@@ -961,6 +961,7 @@ html, body {
         </div>
 
         <ul class="drawer-menu-list">
+            <li class="drawer-menu-item" id="testnetA2UMenuItem" style="display: none; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px;" onclick="claimTestnetA2U()"><span>🪙</span> 1.0 Test-PI 받기</li>
             <li class="drawer-menu-item" onclick="openNavModal('aboutModal')"><span>🌊</span> Deep Blue Sea 소개</li>
             <li class="drawer-menu-item" onclick="openNavModal('creatorStudioModal')"><span>🎨</span> 크리에이터 스튜디오</li>
             <li class="drawer-menu-item" onclick="openNavModal('subscriptionActivityModal')"><span>📌</span> 나의 구독 활동</li>
@@ -1055,10 +1056,10 @@ html, body {
                         <div style="font-weight: 800; color: var(--primary-cyan); margin-bottom: 8px;">🚀 스토리 참여 방법</div>
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             <div><b>STEP0 : 누구나 첫 스토리 개설 (무료)</b></div>
-                            <div><b>STEP1 : 집필 경쟁 (5일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">회차당 최대 10명 참여 (참가비 무료)</span></div>
+                            <div><b>STEP1 : 집필 경쟁 (5일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">회차당 최대 10명 무료 참여</span></div>
                             <div><b>STEP2 : 열람 및 투표 (3일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">누구나 열람 및 투표 (무료)</span></div>
-                            <div><b>STEP3 : 우승글 다음회차 채택</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">최다 득표 후보작 공식 다음 회차 채택</span></div>
-                            <div><b>STEP 4. 완결 보상(블루아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">공식 챕터 채택 및 완결 시 블루아카이브 구독 수익(95:5 기여도 비례 분배) 지분 확보<br>추가 보상(예정) : RWA/NFT 지분 획득</span></div>
+                            <div><b>STEP3 : 우승글 다음회차 확정 및 정산</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">1등 작품이 공식 다음 회차로 이어집니다.</span></div>
+                            <div><b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span></div>
                         </div>
                     </div>
                 </div>
@@ -1126,7 +1127,7 @@ html, body {
                     </div>
                     <button type="button" class="relay-list-action-box " onclick="event.stopPropagation(); handleListCardClick('card_1797288641212_0ab95b')">
                         <span class="relay-list-action-main">이어쓰기</span>
-                        <span class="relay-list-action-sub">무료 참여</span>
+                        <span class="relay-list-action-sub">무료</span>
                     </button>
                 </div>
             </div>
@@ -1146,7 +1147,7 @@ html, body {
                             <div><b>STEP 1. 첫 화 무료 공개</b></div>
                             <div><b>STEP 2. 유료 연재(2화부터)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">구독료 : 챕터당 0.1 PI</span></div>
                             <div><b>STEP 3. 작가 수익 정산</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">작가 배분 : 결제 수익의 95%<br>플랫폼 배분 : 결제 수익의 5%</span></div>
-                            <div><b>STEP 4. 완결 보상(블루아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">공식 챕터 채택 및 완결 시 블루아카이브 구독 수익(95:5 기여도 비례 분배) 지분 확보<br>추가 보상(예정) : RWA/NFT 지분 획득</span></div>
+                            <div><b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span></div>
                         </div>
                     </div>
                 </div>
@@ -1886,7 +1887,7 @@ html, body {
             <!-- 2. 현재 경쟁 중인 참여자 글 목록 (소제목 + 작가명) 출력 영역 -->
             <div id="integratedCandidatePreviewContainer" style="margin-bottom: 14px;"></div>
             
-            <!-- 3. 하단 액션 버튼 영역 (이어쓰기 참여 / 투표 버튼 동적 생성) -->
+            <!-- 3. 하단 액션 버튼 영역 (무료 이어쓰기 참가 / 투표 버튼 동적 생성) -->
             <div class="button-group" style="flex-direction: column;" id="integratedButtonContainer"></div>
             <button type="button" class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 8px;" onclick="openActiveRelayCommentRoom()">💬 작품 댓글 소통방 입장하기</button>
 
@@ -2094,8 +2095,12 @@ html, body {
             return Array.from(clean).slice(0, CONTENT_LIMITS.PAYMENT_MEMO_MAX).join('');
         }
         const CURRENCY_UNIT = "Pi";
-        // 파이 브라우저 운영 도메인(deepbluesea6287.pinet.com) 및 배포 도메인에서는 메인넷(false)으로 전환
-        const PI_SANDBOX_MODE = !['deepbluesea6287.pinet.com', 'deep-blue-sea-pi.github.io'].includes(window.location.hostname);
+        // 두 PiNet 앱 URL은 모두 운영 App URL이므로 sandbox:false로 초기화합니다.
+        // Testnet/Mainnet 구분은 Pi Developer Portal에 등록된 각 앱의 App Network가 담당합니다.
+        const PI_HOSTNAME = String(window.location.hostname || '').toLowerCase();
+        const IS_TESTNET_APP = PI_HOSTNAME === 'deepbluesea6287.pinet.com';
+        const IS_MAINNET_APP = PI_HOSTNAME === 'deepbluesea1887.pinet.com';
+        const PI_SANDBOX_MODE = !(IS_TESTNET_APP || IS_MAINNET_APP);
         const BACKEND_URL = "https://deep-blue-server.onrender.com";
 
         try {
@@ -2104,6 +2109,12 @@ html, body {
             }
         } catch (error) {
             console.error("Pi SDK initialization failed:", error);
+        }
+
+        // A2U Test-Pi 메뉴는 테스트넷 앱에서만 노출합니다. 서버에서도 Origin을 재검증합니다.
+        const testnetA2UMenuItem = document.getElementById('testnetA2UMenuItem');
+        if (testnetA2UMenuItem) {
+            testnetA2UMenuItem.style.display = IS_TESTNET_APP ? 'flex' : 'none';
         }
 
         async function authenticatePiWithPayments() {
@@ -2195,10 +2206,10 @@ html, body {
                 relay_guide_intro: '독자와 작가가 집단지성을 모아 하나의 완결작을 함께 만들어가는 Web3 릴레이 창작 공간입니다.',
                 relay_guide_how: '🚀 스토리 참여 방법',
                 relay_step0: '<b>STEP0 : 누구나 첫 스토리 개설 (무료)</b>',
-                relay_step1: '<b>STEP1 : 집필 경쟁 (5일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">회차당 최대 10명 참여 (참가비 무료)</span>',
+                relay_step1: '<b>STEP1 : 무료 이어쓰기 참여 (5일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">회차당 최대 10명 참여 (참가비 없음)</span>',
                 relay_step2: '<b>STEP2 : 열람 및 투표 (3일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">누구나 열람 및 투표 (무료)</span>',
-                relay_step3: '<b>STEP3 : 우승글 다음회차 채택</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">최다 득표 후보작 공식 다음 회차 채택</span>',
-                relay_step4: '<b>STEP 4. 완결 보상(블루아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">공식 챕터 채택 및 완결 시 블루아카이브 구독 수익(95:5 기여도 비례 분배) 지분 확보<br>추가 보상(예정) : RWA/NFT 지분 획득</span>',
+                relay_step3: '<b>STEP3 : 최다 득표작 다음 회차 확정</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">1등 작품이 공식 스토리로 이어집니다.</span>',
+                relay_step4: '<b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span>',
                 relay_create_btn: '+ 새 스토리 릴레이 개설하기 (무료)',
                 relay_create_sub: '흥미진진한 릴레이를 시작하세요.',
                 relay_create_go: '개설 ➔',
@@ -2218,8 +2229,8 @@ html, body {
                 empty_relay_list: '진행 중인 스토리 릴레이가 없습니다.',
                 relay_action_vote: '🗳️ 투표하기',
                 relay_action_write: '✍️ 이어쓰기 (무료)',
-                relay_action_write_done: '✅ 슬롯 확보 · 이어쓰기 작성',
-                relay_action_write_sub_done: '참여확정',
+                relay_action_write_done: '✅ 참가 완료 · 이어쓰기 작성',
+                relay_action_write_sub_done: '참가 완료',
                 relay_action_vote_main: '투표하기',
                 relay_action_vote_sub: '후보 투표',
                 relay_action_write_main: '이어쓰기',
@@ -2560,7 +2571,7 @@ html, body {
                 js_cand_num: '후보 #{num} : {title}',
                 js_writer_short: '작자: {author}',
                 js_blinded_post_msg: '🚫 20회 이상 신고되어 블라인드 된 글입니다',
-                js_excluded_refunded: 'Excluido · Oculto',
+                js_excluded_refunded: '블라인드 처리됨',
                 js_comment_room_fmt: '💬 [{title}] 댓글 소통방',
                 js_creator_ch_list_fmt: '\'{title}\' 회차 목록',
                 js_writer_modal_fmt: '{title} - 제 {ch}화 이어쓰기',
@@ -2585,9 +2596,9 @@ html, body {
                 alert_not_voting_phase: '⚠️ 현재는 집필 단계입니다. 투표 기간에만 투표할 수 있습니다.',
                 alert_already_joined_round: '⚠️ 이미 이 회차의 이어쓰기에 참여하셨습니다. 중복 참여는 하실 수 없습니다.',
                 alert_slot_full: '⚠️ 이미 최대 정원({max}명)이 마감되었습니다.',
-                alert_slot_secured: '✅ 슬롯 확보 완료! ({cur}/{max}명 참여 중) 이제 글을 작성해 주세요.',
+                alert_slot_secured: '✅ 무료 참가 등록 완료! ({cur}/{max}명 참여 중) 이제 글을 작성해 주세요.',
                 alert_cand_submitted: '🚀 제 {ch}화 후보작이 제출되었습니다!',
-                alert_cand_registered_pi: '🎉 ¡Candidato del Cap. {ch} registrado! ({cur}/{max})',
+                alert_cand_registered_pi: '🎉 제 {ch}화 이어쓰기 후보작이 등록되었습니다. (현재 참여: {cur}/{max}명)',
                 alert_series_completed: '🏁 작품이 완결 처리되었습니다!\n구독자들을 위해 3일간 오리지널 목록에 유지된 후 블루 아카이브로 자동 이관됩니다.',
                 alert_next_ch_published: '🚀 제 {ch}화 연재가 성공적으로 등록되었습니다!',
                 alert_first_ch: '첫 번째화입니다.',
@@ -2629,9 +2640,7 @@ html, body {
                 alert_withdraw_fail: '출금 처리에 실패했습니다.',
                 alert_withdraw_ok: '🎉 지갑으로 Pi 전송이 완료되었습니다!\n총 정산액: {gross} PI\n전송 수수료: -{fee} PI\n실수령액: {net} PI{tx}',
                 alert_withdraw_comm_err: '❌ 서버 통신 오류로 출금에 실패했습니다. 잠시 후 다시 시도해주세요.',
-                alert_winner_confirmed: '🏆 ¡Ganador del Cap. {ch} confirmado!
-Autor: {author}
-Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según contribución).',
+                alert_winner_confirmed: '🏆 제 {ch}화 공식 스토리 선정!\n선정 작가: {author}\n다음 회차 이야기로 이어집니다.',
                 alert_no_votes_restart: 'ℹ️ 득표가 없어 해당 회차 집필이 재시작되었습니다.',
                 alert_search_max: '⚠️ 검색어는 최대 {max}자 이하로 입력해주세요.',
                 alert_search_whitespace: '⚠️ 검색어에 공백만 입력하거나 과도한 연속 공백을 넣을 수 없습니다.',
@@ -2645,8 +2654,7 @@ Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según
                 alert_relay_story_not_found: '해당 릴레이 스토리를 찾을 수 없습니다.',
                 alert_report_err: '⚠️ {msg}',
                 alert_report_err_default: '신고 처리 중 오류가 발생했습니다.',
-                alert_blind_cand_refund: '🚨 Ocultado automáticamente tras alcanzar 20 reportes.
-La entrada queda excluida de la selección.',
+                alert_blind_cand_refund: '🚨 누적 신고 20회에 도달하여 후보작이 자동 블라인드 처리되었습니다.',
                 alert_blind_content: '🚨 누적 신고 20회에 도달하여 해당 콘텐츠가 자동 블라인드(가리기) 처리되었습니다.',
                 alert_subadmin_added: '🎉 \'{name}\' 님이 서브 관리자로 등록되었습니다.',
                 alert_draft_sub_max: '⚠️ 소제목은 최대 {max}자 이하로 입력해주세요.',
@@ -2704,10 +2712,10 @@ La entrada queda excluida de la selección.',
                 relay_guide_intro: 'A Web3 collaborative storytelling space where readers and writers co-create completed works through collective intelligence.',
                 relay_guide_how: '🚀 How to Participate',
                 relay_step0: '<b>STEP 0: Anyone can start a story (Free)</b>',
-                relay_step1: '<b>STEP 1: Writing Competition (5 Days)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Up to 10 writers per chapter (Free entry)</span>',
+                relay_step1: '<b>STEP 1: Free Collaborative Writing (5 Days)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Up to 10 writers per chapter (no entry fee)</span>',
                 relay_step2: '<b>STEP 2: Reading & Voting (3 Days)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Free reading and voting for everyone</span>',
-                relay_step3: '<b>STEP 3: Winning Chapter Adoption</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Top-voted entry adopted as the official next chapter</span>',
-                relay_step4: '<b>STEP 4: Completion Rewards (Blue Archive Revenue)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Official chapter adoption & Blue Archive subscription revenue share (95:5 proportional to contribution)<br>Bonus (Planned): RWA/NFT IP share</span>',
+                relay_step3: '<b>STEP 3: Top-Voted Story Selected</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">The top-voted entry becomes the official next chapter.</span>',
+                relay_step4: '<b>STEP 4: Completion Rewards (Archive Revenue)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Revenue share based on chapter contribution<br>Bonus (Planned): RWA/NFT IP share</span>',
                 relay_create_btn: '+ Start New Story Relay (Free)',
                 relay_create_sub: 'Launch an exciting new collaborative story.',
                 relay_create_go: 'Create ➔',
@@ -2727,7 +2735,7 @@ La entrada queda excluida de la selección.',
                 empty_relay_list: 'No active story relays found.',
                 relay_action_vote: '🗳️ Vote Now',
                 relay_action_write: '✍️ Continue (Free)',
-                relay_action_write_done: '✅ Slot Reserved · Write Continuation',
+                relay_action_write_done: '✅ Joined · Write Continuation',
                 relay_action_write_sub_done: 'Joined',
                 relay_action_vote_main: 'Vote',
                 relay_action_vote_sub: 'Candidates',
@@ -3069,7 +3077,7 @@ La entrada queda excluida de la selección.',
                 js_cand_num: 'Candidate #{num}: {title}',
                 js_writer_short: 'Writer: {author}',
                 js_blinded_post_msg: '🚫 Blinded due to 20+ reports',
-                js_excluded_refunded: 'Excluido · Oculto',
+                js_excluded_refunded: 'Hidden after reports',
                 js_comment_room_fmt: '💬 [{title}] Comment Room',
                 js_creator_ch_list_fmt: '\'{title}\' Chapters',
                 js_writer_modal_fmt: '{title} - Ch. {ch} Continuation',
@@ -3094,9 +3102,9 @@ La entrada queda excluida de la selección.',
                 alert_not_voting_phase: '⚠️ Currently in the writing phase. You can only vote during the voting period.',
                 alert_already_joined_round: '⚠️ You have already joined this round. Duplicate participation is not allowed.',
                 alert_slot_full: '⚠️ Maximum capacity ({max} writers) has been reached.',
-                alert_slot_secured: '✅ Slot secured! ({cur}/{max} joined) Please write your entry now.',
+                alert_slot_secured: '✅ Free participation confirmed! ({cur}/{max} joined) Please write your entry now.',
                 alert_cand_submitted: '🚀 Chapter {ch} candidate submitted!',
-                alert_cand_registered_pi: '🎉 ¡Candidato del Cap. {ch} registrado! ({cur}/{max})',
+                alert_cand_registered_pi: '🎉 Ch. {ch} candidate registered. ({cur}/{max} joined)',
                 alert_series_completed: '🏁 Series completed!\nIt will remain in Original Series for 3 days for subscribers before moving to Blue Archive.',
                 alert_next_ch_published: '🚀 Chapter {ch} published successfully!',
                 alert_first_ch: 'This is the first chapter.',
@@ -3138,9 +3146,7 @@ La entrada queda excluida de la selección.',
                 alert_withdraw_fail: 'Withdrawal processing failed.',
                 alert_withdraw_ok: '🎉 Pi transfer to your wallet is complete!\nGross Amount: {gross} PI\nNetwork Fee: -{fee} PI\nNet Received: {net} PI{tx}',
                 alert_withdraw_comm_err: '❌ Withdrawal failed due to server error. Please try again later.',
-                alert_winner_confirmed: '🏆 ¡Ganador del Cap. {ch} confirmado!
-Autor: {author}
-Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según contribución).',
+                alert_winner_confirmed: '🏆 Chapter {ch} selected as the official story!\nSelected Writer: {author}\nThe story continues in the next chapter.',
                 alert_no_votes_restart: 'ℹ️ No votes were cast; writing for this chapter has restarted.',
                 alert_search_max: '⚠️ Search query must be {max} characters or fewer.',
                 alert_search_whitespace: '⚠️ Search query cannot be blank or contain excessive spaces.',
@@ -3154,8 +3160,7 @@ Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según
                 alert_relay_story_not_found: 'Relay story could not be found.',
                 alert_report_err: '⚠️ {msg}',
                 alert_report_err_default: 'An error occurred while processing the report.',
-                alert_blind_cand_refund: '🚨 Ocultado automáticamente tras alcanzar 20 reportes.
-La entrada queda excluida de la selección.',
+                alert_blind_cand_refund: '🚨 This candidate was automatically hidden after reaching 20 reports.',
                 alert_blind_content: '🚨 This content has been auto-blinded after reaching 20 reports.',
                 alert_subadmin_added: '🎉 \'{name}\' has been registered as a sub-admin.',
                 alert_draft_sub_max: '⚠️ Subtitle must be {max} characters or fewer.',
@@ -3215,8 +3220,8 @@ La entrada queda excluida de la selección.',
                 relay_step0: '<b>STEP 0：任何人均可免费发起首章</b>',
                 relay_step1: '<b>STEP 1：创作竞选（5天）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">每章最多 10 人参与（免费参与）</span>',
                 relay_step2: '<b>STEP 2：阅读与投票（3天）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">所有人免费阅读与投票</span>',
-                relay_step3: '<b>STEP 3：优胜章节正式采纳</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">得票最高候选作采纳为官方下一章</span>',
-                relay_step4: '<b>STEP 4：完结奖励（蓝色档案馆订阅分成）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">正式章节采纳及完结后蓝色档案馆订阅收益（95:5 按贡献比例分配）权益<br>额外奖励（计划）：获取 RWA/NFT 权益</span>',
+                relay_step3: '<b>STEP 3：选出最高票作品</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">最高票作品将成为下一章正式故事。</span>',
+                relay_step4: '<b>STEP 4：完结奖励（档案馆订阅分成）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">按参与章节比例分配版税收益<br>额外奖励（计划）：获取 RWA/NFT 权益</span>',
                 relay_create_btn: '+ 发起新故事接龙（免费）',
                 relay_create_sub: '开启一段精彩的故事接龙。',
                 relay_create_go: '发起 ➔',
@@ -3235,8 +3240,8 @@ La entrada queda excluida de la selección.',
                 count_serializing: '当前连载 {count} 篇',
                 empty_relay_list: '暂无进行中的故事接龙。',
                 relay_action_vote: '🗳️ 立即投票',
-                relay_action_write: '✍️ 参与续写（免费）',
-                relay_action_write_done: '✅ 已锁定名额 · 撰写续写',
+                relay_action_write: '✍️ 参与续写 (免费)',
+                relay_action_write_done: '✅ 已参与 · 继续写作',
                 relay_action_write_sub_done: '已参与',
                 relay_action_vote_main: '投票',
                 relay_action_vote_sub: '候选投票',
@@ -3563,7 +3568,7 @@ La entrada queda excluida de la selección.',
                 js_draft_alert: '✍️ 作者正在撰写（草稿）中，正式提交后方可阅读。',
                 js_no_candidates_ch: '暂无已提交的第 {ch} 章候选作。',
                 js_already_submitted_ch: '✅ 您已提交过本回合候选作',
-                js_join_relay_btn: '✍️ 参与续写（免费 · {cur}/{max}人）',
+                js_join_relay_btn: '✍️ 参与续写 (免费 · {cur}/{max}人)',
                 js_cur_votes: '当前得票数: {votes}票',
                 js_read_ch_free: '📖 阅读第1章（免费）',
                 js_read_ch_paid: '📖 阅读第{ch}章 (0.1 {unit})',
@@ -3578,7 +3583,7 @@ La entrada queda excluida de la selección.',
                 js_cand_num: '候选 #{num} : {title}',
                 js_writer_short: '作者: {author}',
                 js_blinded_post_msg: '🚫 因累计举报达20次以上已被屏蔽',
-                js_excluded_refunded: 'Excluido · Oculto',
+                js_excluded_refunded: '举报后已隐藏',
                 js_comment_room_fmt: '💬 [{title}] 评论交流室',
                 js_creator_ch_list_fmt: '《{title}》章节目录',
                 js_writer_modal_fmt: '{title} - 第 {ch} 章续写',
@@ -3603,9 +3608,9 @@ La entrada queda excluida de la selección.',
                 alert_not_voting_phase: '⚠️ 当前为撰写阶段，仅在投票期间方可投票。',
                 alert_already_joined_round: '⚠️ 您已参与本回合续写，不可重复参与。',
                 alert_slot_full: '⚠️ 已达到最大参与人数（{max}人）。',
-                alert_slot_secured: '✅ 名额锁定成功！（{cur}/{max}人参与中）请开始撰写吧。',
+                alert_slot_secured: '✅ 免费参与名额已锁定！（{cur}/{max}人参与中）请开始撰写吧。',
                 alert_cand_submitted: '🚀 第 {ch} 章候选作已提交！',
-                alert_cand_registered_pi: '🎉 ¡Candidato del Cap. {ch} registrado! ({cur}/{max})',
+                alert_cand_registered_pi: '🎉 支付完成！第 {ch} 章续写候选作已提交。（当前参与：{cur}/{max}人）',
                 alert_series_completed: '🏁 作品已完结！\n为方便订阅者阅读，将在原创列表保留3天后自动移入蓝色档案馆。',
                 alert_next_ch_published: '🚀 第 {ch} 章连载发布成功！',
                 alert_first_ch: '已经是第一章了。',
@@ -3647,9 +3652,7 @@ La entrada queda excluida de la selección.',
                 alert_withdraw_fail: '提现处理失败。',
                 alert_withdraw_ok: '🎉 已成功转账至您的 Pi 钱包！\n总结算额：{gross} PI\n转账手续费：-{fee} PI\n实际到账：{net} PI{tx}',
                 alert_withdraw_comm_err: '❌ 服务器通信错误，提现失败。请稍后重试。',
-                alert_winner_confirmed: '🏆 ¡Ganador del Cap. {ch} confirmado!
-Autor: {author}
-Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según contribución).',
+                alert_winner_confirmed: '🏆 第 {ch} 章已选为正式故事！\n入选作者：{author}\n故事将在下一章继续。',
                 alert_no_votes_restart: 'ℹ️ 因无投票，本章写作已重新开始。',
                 alert_search_max: '⚠️ 搜索关键词最多输入 {max} 个字符。',
                 alert_search_whitespace: '⚠️ 搜索关键词不能为空白或包含过多连续空格。',
@@ -3663,8 +3666,7 @@ Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según
                 alert_relay_story_not_found: '未找到该接力故事。',
                 alert_report_err: '⚠️ {msg}',
                 alert_report_err_default: '举报处理过程中发生错误。',
-                alert_blind_cand_refund: '🚨 Ocultado automáticamente tras alcanzar 20 reportes.
-La entrada queda excluida de la selección.',
+                alert_blind_cand_refund: '🚨 候选作品因累计举报达到 20 次已自动屏蔽。',
                 alert_blind_content: '🚨 累计举报达 20 次，该内容已被自动屏蔽。',
                 alert_subadmin_added: '🎉 \'{name}\' 已被添加为子管理员。',
                 alert_draft_sub_max: '⚠️ 副标题最多输入 {max} 个字符。',
@@ -3722,10 +3724,10 @@ La entrada queda excluida de la selección.',
                 relay_guide_intro: 'Ruang kreasi estafet Web3 tempat pembaca dan penulis menyatukan kecerdasan kolektif untuk menciptakan satu karya utuh.',
                 relay_guide_how: '🚀 Cara Berpartisipasi',
                 relay_step0: '<b>LANGKAH 0: Siapa pun dapat membuka bab pertama (Gratis)</b>',
-                relay_step1: '<b>LANGKAH 1: Kompetisi Menulis (5 Hari)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Maksimal 10 penulis per bab (Gratis ikut)</span>',
+                relay_step1: '<b>LANGKAH 1: Kompetisi Menulis (5 Hari)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Maksimal 10 penulis per bab (partisipasi gratis)</span>',
                 relay_step2: '<b>LANGKAH 2: Membaca & Pemungutan Suara (3 Hari)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Gratis membaca dan memilih untuk semua orang</span>',
-                relay_step3: '<b>LANGKAH 3: Penetapan Bab Resmi Pemenang</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Kandidat suara terbanyak ditetapkan sebagai bab resmi berikutnya</span>',
-                relay_step4: '<b>LANGKAH 4: Hadiah Tamat (Pendapatan Langganan Arsip Biru)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Penetapan bab resmi & porsi pendapatan langganan Arsip Biru (95:5 proporsional kontribusi)<br>Bonus Tambahan (Rencana): Perolehan porsi RWA/NFT</span>',
+                relay_step3: '<b>LANGKAH 3: Pemilihan Cerita dengan Suara Terbanyak</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Karya dengan suara terbanyak menjadi bab resmi berikutnya.</span>',
+                relay_step4: '<b>LANGKAH 4: Hadiah Tamat (Pendapatan Langganan Arsip)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Pembagian royalti sesuai porsi kontribusi bab<br>Bonus Tambahan (Rencana): Perolehan porsi RWA/NFT</span>',
                 relay_create_btn: '+ Mulai Estafet Cerita Baru (Gratis)',
                 relay_create_sub: 'Mulai petualangan estafet cerita yang seru.',
                 relay_create_go: 'Buat ➔',
@@ -3745,7 +3747,7 @@ La entrada queda excluida de la selección.',
                 empty_relay_list: 'Tidak ada estafet cerita yang sedang berlangsung.',
                 relay_action_vote: '🗳️ Pilih Sekarang',
                 relay_action_write: '✍️ Lanjutkan (Gratis)',
-                relay_action_write_done: '✅ Slot Diamankan · Tulis Lanjutan',
+                relay_action_write_done: '✅ Bergabung · Tulis Lanjutan',
                 relay_action_write_sub_done: 'Bergabung',
                 relay_action_vote_main: 'Voting',
                 relay_action_vote_sub: 'Pilih Kandidat',
@@ -4087,7 +4089,7 @@ La entrada queda excluida de la selección.',
                 js_cand_num: 'Kandidat #{num}: {title}',
                 js_writer_short: 'Penulis: {author}',
                 js_blinded_post_msg: '🚫 Diblokir karena ≥20 laporan',
-                js_excluded_refunded: 'Excluido · Oculto',
+                js_excluded_refunded: 'Disembunyikan setelah laporan',
                 js_comment_room_fmt: '💬 [{title}] Ruang Komentar',
                 js_creator_ch_list_fmt: 'Daftar Bab \'{title}\'',
                 js_writer_modal_fmt: '{title} - Lanjutan Bab {ch}',
@@ -4112,9 +4114,9 @@ La entrada queda excluida de la selección.',
                 alert_not_voting_phase: '⚠️ Saat ini tahap penulisan. Voting hanya dibuka saat periode voting.',
                 alert_already_joined_round: '⚠️ Anda sudah berpartisipasi di babak ini. Partisipasi ganda tidak diizinkan.',
                 alert_slot_full: '⚠️ Kuota maksimal ({max} penulis) sudah penuh.',
-                alert_slot_secured: '✅ Slot diamankan! ({cur}/{max} bergabung) Silakan mulai menulis.',
+                alert_slot_secured: '✅ Partisipasi gratis berhasil! ({cur}/{max} bergabung) Silakan mulai menulis.',
                 alert_cand_submitted: '🚀 Kandidat Bab {ch} berhasil dikirim!',
-                alert_cand_registered_pi: '🎉 ¡Candidato del Cap. {ch} registrado! ({cur}/{max})',
+                alert_cand_registered_pi: '🎉 Pembayaran selesai! Kandidat Bab {ch} terdaftar. ({cur}/{max} bergabung)',
                 alert_series_completed: '🏁 Seri telah tamat!\nAkan tetap di daftar Orisinal selama 3 hari sebelum dipindahkan ke Arsip Biru.',
                 alert_next_ch_published: '🚀 Bab {ch} berhasil diterbitkan!',
                 alert_first_ch: 'Ini adalah bab pertama.',
@@ -4156,9 +4158,7 @@ La entrada queda excluida de la selección.',
                 alert_withdraw_fail: 'Pemrosesan penarikan gagal.',
                 alert_withdraw_ok: '🎉 Transfer Pi ke dompet Anda selesai!\nTotal: {gross} PI\nBiaya Transfer: -{fee} PI\nDiterima Bersih: {net} PI{tx}',
                 alert_withdraw_comm_err: '❌ Penarikan gagal karena kesalahan server. Silakan coba lagi nanti.',
-                alert_winner_confirmed: '🏆 ¡Ganador del Cap. {ch} confirmado!
-Autor: {author}
-Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según contribución).',
+                alert_winner_confirmed: '🏆 Bab {ch} terpilih sebagai cerita resmi!\nPenulis terpilih: {author}\nCerita berlanjut ke bab berikutnya.',
                 alert_no_votes_restart: 'ℹ️ Tidak ada suara masuk; penulisan bab ini dimulai ulang.',
                 alert_search_max: '⚠️ Kata kunci pencarian maksimal {max} karakter.',
                 alert_search_whitespace: '⚠️ Kata kunci pencarian tidak boleh kosong atau berisi spasi berlebihan.',
@@ -4172,8 +4172,7 @@ Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según
                 alert_relay_story_not_found: 'Cerita estafet tidak ditemukan.',
                 alert_report_err: '⚠️ {msg}',
                 alert_report_err_default: 'Terjadi kesalahan saat memproses laporan.',
-                alert_blind_cand_refund: '🚨 Ocultado automáticamente tras alcanzar 20 reportes.
-La entrada queda excluida de la selección.',
+                alert_blind_cand_refund: '🚨 Kandidat ini otomatis disembunyikan setelah mencapai 20 laporan.',
                 alert_blind_content: '🚨 Konten ini telah otomatis disembunyikan setelah mencapai 20 laporan.',
                 alert_subadmin_added: '🎉 \'{name}\' telah didaftarkan sebagai sub-admin.',
                 alert_draft_sub_max: '⚠️ Subjudul maksimal {max} karakter.',
@@ -4231,9 +4230,9 @@ La entrada queda excluida de la selección.',
                 relay_guide_intro: 'Un espacio Web3 donde lectores y escritores co-crean historias completas mediante inteligencia colectiva.',
                 relay_guide_how: '🚀 Cómo Participar',
                 relay_step0: '<b>PASO 0: Cualquiera puede iniciar una historia (Gratis)</b>',
-                relay_step1: '<b>PASO 1: Competencia de Escritura (5 días)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Hasta 10 escritores por capítulo (depósito de 1.0 PI)</span>',
+                relay_step1: '<b>PASO 1: Competencia de Escritura (5 días)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Hasta 10 escritores por capítulo (participación gratuita)</span>',
                 relay_step2: '<b>PASO 2: Lectura y Votación (3 días)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Lectura y votación gratuita para todos</span>',
-                relay_step3: '<b>PASO 3: Ganador y Liquidación</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">El autor ganador recibe el 100% del pozo de depósitos</span>',
+                relay_step3: '<b>PASO 3: Selección de la Historia Más Votada</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">La obra más votada se convierte en el siguiente capítulo oficial.</span>',
                 relay_step4: '<b>PASO 4: Recompensas al Completar (Ingresos del Archivo)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Reparto de regalías según participación<br>Bono (Planificado): Participación RWA/NFT</span>',
                 relay_create_btn: '+ Iniciar Nuevo Relevo de Historia (Gratis)',
                 relay_create_sub: 'Comienza una emocionante historia colaborativa.',
@@ -4254,8 +4253,8 @@ La entrada queda excluida de la selección.',
                 empty_relay_list: 'No hay relevos de historias activos.',
                 relay_action_vote: '🗳️ Votar',
                 relay_action_write: '✍️ Continuar (Gratis)',
-                relay_action_write_done: '✅ Pagado · Escribir continuación',
-                relay_action_write_sub_done: 'Pagado',
+                relay_action_write_done: '✅ Unido · Escribir continuación',
+                relay_action_write_sub_done: 'Unido',
                 relay_action_vote_main: 'Votar',
                 relay_action_vote_sub: 'Candidatos',
                 relay_action_write_main: 'Escribir',
@@ -4581,7 +4580,7 @@ La entrada queda excluida de la selección.',
                 js_draft_alert: '✍️ El autor está redactando este borrador. Podrá leerse tras su envío final.',
                 js_no_candidates_ch: 'Aún no hay candidatos para el Capítulo {ch}.',
                 js_already_submitted_ch: '✅ Ya enviaste una obra para este capítulo',
-                js_join_relay_btn: '✍️ Participar (Gratis · {cur}/{max})',
+                js_join_relay_btn: '✍️ Unirse a continuación (Gratis · {cur}/{max})',
                 js_cur_votes: 'Votos actuales: {votes}',
                 js_read_ch_free: '📖 Leer Cap. 1 (Gratis)',
                 js_read_ch_paid: '📖 Leer Cap. {ch} (0.1 {unit})',
@@ -4596,7 +4595,7 @@ La entrada queda excluida de la selección.',
                 js_cand_num: 'Candidato #{num}: {title}',
                 js_writer_short: 'Autor: {author}',
                 js_blinded_post_msg: '🚫 Oculto por acumular 20+ reportes',
-                js_excluded_refunded: 'Excluido · Oculto',
+                js_excluded_refunded: 'Oculto tras los reportes',
                 js_comment_room_fmt: '💬 [{title}] Sala de comentarios',
                 js_creator_ch_list_fmt: 'Capítulos de \'{title}\'',
                 js_writer_modal_fmt: '{title} - Continuación Cap. {ch}',
@@ -4621,9 +4620,9 @@ La entrada queda excluida de la selección.',
                 alert_not_voting_phase: '⚠️ Actualmente en fase de escritura. Solo puedes votar en el período de votación.',
                 alert_already_joined_round: '⚠️ Ya participaste en esta ronda. No se permite participar dos veces.',
                 alert_slot_full: '⚠️ Se alcanzó el cupo máximo ({max} participantes).',
-                alert_slot_secured: '✅ ¡Cupo asegurado! ({cur}/{max}) Ya puedes escribir.',
+                alert_slot_secured: '✅ ¡Participación gratuita confirmada! ({cur}/{max} unidos) Ya puedes escribir.',
                 alert_cand_submitted: '🚀 ¡Candidato del Capítulo {ch} enviado!',
-                alert_cand_registered_pi: '🎉 ¡Candidato del Cap. {ch} registrado! ({cur}/{max})',
+                alert_cand_registered_pi: '🎉 ¡Pago completado! Candidato Cap. {ch} registrado. ({cur}/{max} unidos)',
                 alert_series_completed: '🏁 ¡Serie completada!\nPermanecerá 3 días en Series Originales antes de pasar al Archivo Azul.',
                 alert_next_ch_published: '🚀 ¡Capítulo {ch} publicado con éxito!',
                 alert_first_ch: 'Este es el primer capítulo.',
@@ -4665,9 +4664,7 @@ La entrada queda excluida de la selección.',
                 alert_withdraw_fail: 'Error al procesar el retiro.',
                 alert_withdraw_ok: '🎉 ¡Transferencia de Pi a tu billetera completada!\nMonto bruto: {gross} PI\nTarifa: -{fee} PI\nMonto neto: {net} PI{tx}',
                 alert_withdraw_comm_err: '❌ Error de servidor al retirar. Inténtalo de nuevo más tarde.',
-                alert_winner_confirmed: '🏆 ¡Ganador del Cap. {ch} confirmado!
-Autor: {author}
-Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según contribución).',
+                alert_winner_confirmed: '🏆 ¡El capítulo {ch} fue elegido como historia oficial!\nAutor seleccionado: {author}\nLa historia continúa en el siguiente capítulo.',
                 alert_no_votes_restart: 'ℹ️ No hubo votos; la escritura de este capítulo se ha reiniciado.',
                 alert_search_max: '⚠️ La búsqueda debe tener máximo {max} caracteres.',
                 alert_search_whitespace: '⚠️ La búsqueda no puede estar vacía ni tener espacios excesivos.',
@@ -4681,8 +4678,7 @@ Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según
                 alert_relay_story_not_found: 'No se encontró la historia de relevo.',
                 alert_report_err: '⚠️ {msg}',
                 alert_report_err_default: 'Ocurrió un error al procesar el reporte.',
-                alert_blind_cand_refund: '🚨 Ocultado automáticamente tras alcanzar 20 reportes.
-La entrada queda excluida de la selección.',
+                alert_blind_cand_refund: '🚨 Esta obra se ocultó automáticamente al alcanzar 20 reportes.',
                 alert_blind_content: '🚨 Este contenido se ha ocultado automáticamente tras alcanzar 20 reportes.',
                 alert_subadmin_added: '🎉 \'{name}\' ha sido registrado como subadministrador.',
                 alert_draft_sub_max: '⚠️ El subtítulo debe tener máximo {max} caracteres.',
@@ -4740,9 +4736,9 @@ La entrada queda excluida de la selección.',
                 relay_guide_intro: 'Không gian sáng tác tiếp sức Web3 nơi độc giả và tác giả cùng nhau hoàn thiện một tác phẩm bằng trí tuệ tập thể.',
                 relay_guide_how: '🚀 Cách Thức Tham Gia',
                 relay_step0: '<b>BƯỚC 0: Ai cũng có thể mở truyện đầu tiên (Miễn phí)</b>',
-                relay_step1: '<b>BƯỚC 1: Thi viết tiếp sức (5 ngày)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Tối đa 10 người/chương (Tiền cọc tham gia 1.0 PI)</span>',
+                relay_step1: '<b>BƯỚC 1: Thi viết tiếp sức (5 ngày)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Tối đa 10 người/chương (tham gia miễn phí)</span>',
                 relay_step2: '<b>BƯỚC 2: Đọc và Bình chọn (3 ngày)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Mọi người đọc và bình chọn miễn phí</span>',
-                relay_step3: '<b>BƯỚC 3: Chốt chương thắng cuộc & Trả thưởng</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Tác giả thắng cuộc nhận toàn bộ quỹ tiền cọc</span>',
+                relay_step3: '<b>BƯỚC 3: Chọn câu chuyện được bình chọn cao nhất</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Bài viết có nhiều phiếu nhất sẽ trở thành chương tiếp theo.</span>',
                 relay_step4: '<b>BƯỚC 4: Thưởng hoàn thành (Doanh thu Thư viện)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Chia sẻ doanh thu theo tỷ lệ đóng góp chương<br>Thưởng thêm (Dự kiến): Nhận cổ phần RWA/NFT</span>',
                 relay_create_btn: '+ Mở Truyện Tiếp Sức Mới (Miễn phí)',
                 relay_create_sub: 'Bắt đầu một hành trình sáng tác đầy hấp dẫn.',
@@ -4762,9 +4758,9 @@ La entrada queda excluida de la selección.',
                 count_serializing: 'Hiện có {count} truyện đang ra',
                 empty_relay_list: 'Không có truyện tiếp sức nào đang diễn ra.',
                 relay_action_vote: '🗳️ Bình chọn',
-                relay_action_write: '✍️ Continuar (Gratis)',
-                relay_action_write_done: '✅ Đã thanh toán · Viết tiếp',
-                relay_action_write_sub_done: 'Đã thanh toán',
+                relay_action_write: '✍️ Viết tiếp (Miễn phí)',
+                relay_action_write_done: '✅ Đã tham gia · Viết tiếp',
+                relay_action_write_sub_done: 'Đã tham gia',
                 relay_action_vote_main: 'Bình chọn',
                 relay_action_vote_sub: 'Ứng viên',
                 relay_action_write_main: 'Viết tiếp',
@@ -5090,7 +5086,7 @@ La entrada queda excluida de la selección.',
                 js_draft_alert: '✍️ Tác giả đang soạn bản nháp này. Có thể đọc sau khi nộp chính thức.',
                 js_no_candidates_ch: 'Chưa có bài dự thi nào cho Chương {ch}.',
                 js_already_submitted_ch: '✅ Bạn đã nộp bài dự thi cho chương này rồi',
-                js_join_relay_btn: '✍️ Participar (Gratis · {cur}/{max})',
+                js_join_relay_btn: '✍️ Tham gia viết tiếp (Miễn phí · {cur}/{max})',
                 js_cur_votes: 'Số phiếu hiện tại: {votes}',
                 js_read_ch_free: '📖 Đọc Chương 1 (Miễn phí)',
                 js_read_ch_paid: '📖 Đọc Chương {ch} (0.1 {unit})',
@@ -5105,7 +5101,7 @@ La entrada queda excluida de la selección.',
                 js_cand_num: 'Ứng viên #{num}: {title}',
                 js_writer_short: 'Tác giả: {author}',
                 js_blinded_post_msg: '🚫 Bài viết đã bị ẩn do nhận từ 20 báo cáo trở lên',
-                js_excluded_refunded: 'Excluido · Oculto',
+                js_excluded_refunded: 'Đã ẩn sau khi báo cáo',
                 js_comment_room_fmt: '💬 [{title}] Phòng bình luận',
                 js_creator_ch_list_fmt: 'Danh sách chương \'{title}\'',
                 js_writer_modal_fmt: '{title} - Viết tiếp Chương {ch}',
@@ -5130,9 +5126,9 @@ La entrada queda excluida de la selección.',
                 alert_not_voting_phase: '⚠️ Hiện đang ở giai đoạn viết bài. Chỉ có thể bình chọn trong thời gian bình chọn.',
                 alert_already_joined_round: '⚠️ Bạn đã tham gia viết tiếp chương này rồi! Không thể tham gia trùng lặp.',
                 alert_slot_full: '⚠️ Đã đủ số lượng tối đa ({max} người).',
-                alert_slot_secured: '✅ ¡Cupo asegurado! ({cur}/{max}) Ya puedes escribir.',
+                alert_slot_secured: '✅ Đã đăng ký tham gia miễn phí! ({cur}/{max} người tham gia) Hãy bắt đầu viết bài.',
                 alert_cand_submitted: '🚀 Đã nộp bài dự thi Chương {ch}!',
-                alert_cand_registered_pi: '🎉 ¡Candidato del Cap. {ch} registrado! ({cur}/{max})',
+                alert_cand_registered_pi: '🎉 Thanh toán hoàn tất! Đã đăng ký bài dự thi Chương {ch}. ({cur}/{max} người)',
                 alert_series_completed: '🏁 Tác phẩm đã hoàn thành!\nSẽ giữ ở mục Nguyên tác 3 ngày cho độc giả trước khi chuyển sang Thư viện Xanh.',
                 alert_next_ch_published: '🚀 Đã đăng tải Chương {ch} thành công!',
                 alert_first_ch: 'Đây là chương đầu tiên.',
@@ -5174,9 +5170,7 @@ La entrada queda excluida de la selección.',
                 alert_withdraw_fail: 'Xử lý rút tiền thất bại.',
                 alert_withdraw_ok: '🎉 Đã chuyển Pi vào ví của bạn thành công!\nTổng quyết toán: {gross} PI\nPhí chuyển: -{fee} PI\nThực nhận: {net} PI{tx}',
                 alert_withdraw_comm_err: '❌ Rút tiền thất bại do lỗi máy chủ. Vui lòng thử lại sau.',
-                alert_winner_confirmed: '🏆 ¡Ganador del Cap. {ch} confirmado!
-Autor: {author}
-Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según contribución).',
+                alert_winner_confirmed: '🏆 Chương {ch} được chọn làm câu chuyện chính thức!\nTác giả được chọn: {author}\nCâu chuyện sẽ tiếp tục ở chương tiếp theo.',
                 alert_no_votes_restart: 'ℹ️ Không có phiếu bầu, việc viết chương này đã bắt đầu lại.',
                 alert_search_max: '⚠️ Từ khóa tìm kiếm tối đa {max} ký tự.',
                 alert_search_whitespace: '⚠️ Từ khóa tìm kiếm không được chỉ chứa khoảng trắng hoặc khoảng trắng liên tiếp quá mức.',
@@ -5190,8 +5184,7 @@ Capítulo oficial adoptado con reparto de ingresos del Archivo Azul (95:5 según
                 alert_relay_story_not_found: 'Không tìm thấy truyện tiếp sức này.',
                 alert_report_err: '⚠️ {msg}',
                 alert_report_err_default: 'Đã xảy ra lỗi khi xử lý báo cáo.',
-                alert_blind_cand_refund: '🚨 Ocultado automáticamente tras alcanzar 20 reportes.
-La entrada queda excluida de la selección.',
+                alert_blind_cand_refund: '🚨 Bài dự thi này tự động bị ẩn sau khi đạt 20 lượt báo cáo.',
                 alert_blind_content: '🚨 Nội dung này đã bị tự động ẩn sau khi đạt 20 lượt báo cáo.',
                 alert_subadmin_added: '🎉 \'{name}\' đã được đăng ký làm quản trị viên phụ.',
                 alert_draft_sub_max: '⚠️ Tiêu đề phụ tối đa {max} ký tự.',
@@ -6456,7 +6449,7 @@ function processRelayLifecycle(item, now = Date.now()) {
                     return timeA - timeB;
                 });
                 const winner = sortedCandidates[0];
-                
+
                 item.chapters = item.chapters.filter(c => c.ch !== currentTargetCh || c === winner);
                 winner.isWinner = true;
 
@@ -7216,9 +7209,7 @@ function parseArchiveMeta(item) {
             updateRelayHubBadges();
             updateCreatorHubBadges();
 
-            if (window.Pi && typeof window.Pi.authenticate === 'function') {
-                await initPiAuth({ silent: true });
-            }
+            // 로그인은 사용자가 지갑 로그인/결제/창작 기능을 선택할 때만 요청합니다.
 
             renderAllSubscriptionActivities();
             if (typeof fetchSubscriptionsFromServer === 'function') {
@@ -7316,6 +7307,40 @@ function parseArchiveMeta(item) {
         return null;
     }
 }
+
+
+        async function claimTestnetA2U() {
+            if (!IS_TESTNET_APP) {
+                alert('테스트넷 앱에서만 사용할 수 있는 기능입니다.');
+                return;
+            }
+            if (!confirm('테스트넷 지갑으로 1.0 Test-Pi를 1회 지급받으시겠습니까?')) return;
+
+            closeDrawer();
+            try {
+                if (!piAccessToken) {
+                    const auth = await initPiAuth();
+                    if (!auth || !piAccessToken) return;
+                }
+                const response = await fetch(`${BACKEND_URL}/api/payments/a2u/test-claim`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${piAccessToken}`
+                    },
+                    body: JSON.stringify({})
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.success) {
+                    alert(result.error || 'Test-Pi 지급에 실패했습니다. 잠시 후 다시 확인해주세요.');
+                    return;
+                }
+                alert(`1.0 Test-Pi 지급이 완료되었습니다.\nTXID: ${result.txid || '-'}\n지급 인원: ${result.claimedCount}/${result.maxRecipients}`);
+            } catch (error) {
+                console.error('Testnet A2U claim failed:', error);
+                alert('Test-Pi 지급 요청 중 오류가 발생했습니다. Pi Browser에서 다시 시도해주세요.');
+            }
+        }
                
         function syncRewardedEarningsState(rewardValue) {
             const safeReward = Math.max(0, Number(rewardValue) || 0);
@@ -8356,23 +8381,22 @@ async function settleRelayChapterWithServer(relayId, targetCh) {
         if (!res.ok || !result.success) return null;
 
         if (result.winner) {
-            const { author, chapter, prizePoolPi } = result.winner;
-            renderStudioHistoryList();
+            const { author, chapter } = result.winner;
             const targetRelay = relayMockList.find(r => r.id === relayId);
             if (targetRelay) {
                 creatorStudioHistory.unshift({
                     id: relayId,
                     title: targetRelay.title,
                     type: 'relay',
-                    status: `제 ${chapter}화 우승 (${author})`,
-                    share: '95:5 기여도 지분'
+                    status: `제 ${chapter}화 공식 스토리 선정 (${author})`,
+                    share: '다음 회차 선정'
                 });
                 renderStudioHistoryList();
             }
         }
         return result;
     } catch (err) {
-        console.error("❌ 릴레이 정산 API 호출 실패:", err);
+        console.error("❌ 릴레이 투표 마감 API 호출 실패:", err);
         return null;
     }
 }
@@ -8701,7 +8725,7 @@ async function forceSettleRelayNow(relayId) {
                     return timeA - timeB;
                 });
                 const winner = sortedCandidates[0];
-                
+
                 item.chapters = item.chapters.filter(c => c.ch !== targetCh || c === winner);
                 winner.isWinner = true;
 
@@ -8869,7 +8893,7 @@ function renderRelayListContent() {
             const actionMain = isVote ? t('relay_action_vote_main') : t('relay_action_write_main');
             const actionSub = isVote
                 ? t('relay_action_vote_sub')
-                : (isSlotPaidForCurrentCh ? t('relay_action_write_sub_done') : t('relay_action_write_main'));
+                : (isSlotPaidForCurrentCh ? t('relay_action_write_sub_done') : `1.0 ${CURRENCY_UNIT}`);
             html += `
                 <div class="relay-list-row-v2" onclick="handleListCardClick('${item.id}')">
                     <div class="relay-list-left">
@@ -10082,16 +10106,15 @@ function renderAdminContentList() {
     listContainer.innerHTML = html;
 }
 
-        function handleBlindAuthorNotification(reportResult, fallbackCreatorName = '', fallbackTitle = '', refundPi = 0) {
+        function handleBlindAuthorNotification(reportResult, fallbackCreatorName = '', fallbackTitle = '') {
     if (!reportResult) return;
 
     const isBlindedNow = Boolean(reportResult.isBlind) || Number(reportResult.reportCount || 0) >= 20;
     const authorId = reportResult.creatorName || fallbackCreatorName || '';
     if (!isBlindedNow || !authorId) return;
 
-    const refundSuffix = '';
     const noticeText = reportResult.authorNoticeMessage
-        || `작성하신 글${fallbackTitle ? ` "${fallbackTitle}"` : ''}이(가) 누적 신고 20회로 자동 블라인드 처리되었습니다.${refundSuffix}`;
+        || `작성하신 글${fallbackTitle ? ` "${fallbackTitle}"` : ''}이(가) 누적 신고 20회로 자동 블라인드 처리되었습니다.`;
 
     // 1. 작성자 계정 전용 알림함에 누적 저장
     const storageKey = `deep_blue_notifications_${authorId}`;
@@ -10223,36 +10246,21 @@ function renderAdminContentList() {
     );
 
     if (isNowBlind) {
-        const isRelayCandidate = Boolean(matchedCand && Number(matchedCand.ch) > 1);
-        const refundAmountPi = isRelayCandidate
-            ? Number(apiResult?.refundAmountPi ?? matchedRelay?.entryFeePi ?? 1.0)
-            : 0;
-
-        if (isRelayCandidate && matchedCand && !matchedCand.isRefunded) {
-            matchedCand.isRefunded = true;
-            matchedCand.refundAmountPi = refundAmountPi;
-            if (targetAuthor && targetAuthor === currentUserId) {
-                userSpentPi = Math.max(0, userSpentPi - refundAmountPi);
-                updateWalletDisplay();
-            }
-            localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
-        }
 
         closeModal('candidateReaderModal');
         closeModal('creatorSingleReaderModal');
 
         handleBlindAuthorNotification(
-            apiResult || { isBlind: true, reportCount: currentCount, refundAmountPi },
+            apiResult || { isBlind: true, reportCount: currentCount },
             targetAuthor,
-            targetTitle,
-            refundAmountPi
+            targetTitle
         );
 
         if (typeof renderVoteCandidateList === 'function' && matchedRelay && matchedRelay.phase === 'vote') {
             renderVoteCandidateList(matchedRelay);
         }
 
-        alert(isRelayCandidate ? t('alert_blind_cand_refund', { fee: refundAmountPi.toFixed(1) }) : t('alert_blind_content'));
+        alert(t('alert_blind_content'));
     } else {
         alert(t("alert_report_recorded", { cur: currentCount }));
     }
@@ -10566,29 +10574,20 @@ function renderAdminContentList() {
                 alert(t("alert_login_required"));
                 return;
             }
+            if (!piAccessToken) {
+                const auth = await initPiAuth();
+                if (!auth || !piAccessToken) {
+                    alert(t("alert_pi_uid_missing"));
+                    return;
+                }
+            }
             const targetRelay = relayMockList.find(r => r.id === relayId);
             if (!targetRelay) return;
 
             const targetCh = getRelayActiveChapter(targetRelay);
             const maxSlots = Number(targetRelay.maxSlots) || MAX_RELAY_SLOTS;
-            const v = getRelayViewerIdentity();
-            const activePiUid = v.piUid;
-
-            const statusJson = await syncRelaySlotStatusWithServer(targetRelay, targetCh);
-            if (statusJson && statusJson.success) {
-                if (!statusJson.eligible && statusJson.alreadyPaid) {
-                    renderRelayListContent();
-                    await handleListCardClick(relayId, { skipServerSync: true });
-                    return;
-                }
-
-                if (!statusJson.eligible) {
-                    alert(statusJson.message || t("alert_slot_full", { max: statusJson.maxSlots || maxSlots }));
-                    renderRelayListContent();
-                    return;
-                }
-            }
-
+            const viewer = getRelayViewerIdentity();
+            const activePiUid = viewer.piUid || '';
             const activeCandidates = (targetRelay.chapters || []).filter(
                 c => Number(c.ch) === targetCh && Number(c.ch) > 1 && !isCandidateBlinded(c)
             );
@@ -10597,58 +10596,49 @@ function renderAdminContentList() {
                 : [];
             const currentCount = Math.max(activeCandidates.length, reservedSlots.length);
 
+            if (hasReservedRelaySlot(targetRelay, targetCh)) {
+                alert(t("alert_already_joined_round"));
+                return;
+            }
             if (currentCount >= maxSlots) {
                 alert(t("alert_slot_full", { max: maxSlots }));
                 return;
             }
 
-                    let serverRelayData = null;
-                    try {
-                        const joinRes = await fetch(`${BACKEND_URL}/api/relay/join`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                relayId,
-                                ch: targetCh,
-                                author: currentUserId || 'Pioneer',
-                                piUid: activePiUid
-                            })
-                        });
-                        const joinJson = await joinRes.json().catch(() => ({}));
-                        if (joinRes.ok && joinJson?.success && joinJson?.data) {
-                            serverRelayData = joinJson.data;
-                        }
-                    } catch (err) {
-                        console.warn('슬롯 선점 서버 동기화 보류:', err);
-                    }
+            try {
+                const joinRes = await fetch(`${BACKEND_URL}/api/relay/join`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${piAccessToken}` },
+                    body: JSON.stringify({
+                        relayId,
+                        ch: targetCh,
+                        author: currentUserId || 'Pioneer',
+                        piUid: activePiUid
+                    })
+                });
+                const joinJson = await joinRes.json().catch(() => ({}));
+                if (!joinRes.ok || !joinJson?.success || !joinJson?.data) {
+                    throw new Error(joinJson?.message || t("alert_slot_full", { max: maxSlots }));
+                }
 
-                    persistPaidRelaySlotLocal(targetRelay, targetCh, null, null);
+                const serverRelayData = joinJson.data;
+                if (Array.isArray(serverRelayData.slots)) targetRelay.slots = serverRelayData.slots;
+                if (serverRelayData.phase) targetRelay.phase = serverRelayData.phase;
+                if (serverRelayData.progress) targetRelay.progress = serverRelayData.progress;
+                if (serverRelayData.deadlineAt) targetRelay.deadlineAt = serverRelayData.deadlineAt;
 
-                    if (serverRelayData) {
-                        if (Array.isArray(serverRelayData.slots)) targetRelay.slots = serverRelayData.slots;
-                        if (serverRelayData.phase) targetRelay.phase = serverRelayData.phase;
-                        if (serverRelayData.progress) targetRelay.progress = serverRelayData.progress;
-                        if (serverRelayData.deadlineAt) targetRelay.deadlineAt = serverRelayData.deadlineAt;
-                    }
-                    const updatedCount = Math.max(
-                        activeCandidates.length,
-                        (targetRelay.slots || []).filter(s => Number(s.ch) === targetCh).length
-                    );
-                    if (!serverRelayData?.progress) {
-                        targetRelay.progress = `${updatedCount}/${maxSlots} 참여중`;
-                    }
-                    if (updatedCount >= maxSlots || serverRelayData?.phase === 'vote') {
-                        targetRelay.phase = 'vote';
-                        targetRelay.voteStartedAt = targetRelay.voteStartedAt || Date.now();
-                        targetRelay.deadlineAt = new Date(targetRelay.voteStartedAt + (3 * 24 * 60 * 60 * 1000)).toISOString();
-                    }
+                const updatedCount = (targetRelay.slots || []).filter(s => Number(s.ch) === targetCh).length;
+                persistPaidRelaySlotLocal(targetRelay, targetCh, null, { free: true, author: currentUserId, piUid: activePiUid });
+                targetRelay.progress = serverRelayData.progress || `${updatedCount}/${maxSlots} 참여중`;
+                localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
 
-                    updateWalletDisplay();
-                    localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
-
-                    alert(t("alert_slot_secured", { cur: updatedCount, max: maxSlots }));
-                    renderRelayListContent();
-                    handleListCardClick(relayId);
+                alert(t("alert_slot_secured", { cur: updatedCount, max: maxSlots }));
+                renderRelayListContent();
+                await handleListCardClick(relayId, { skipServerSync: true });
+            } catch (err) {
+                console.error('무료 릴레이 참가 등록 실패:', err);
+                alert(err.message || '무료 참가 등록에 실패했습니다. 잠시 후 다시 시도해주세요.');
+            }
         }
 
         async function saveInlineRelayDraft() {
@@ -11007,7 +10997,7 @@ function renderAdminContentList() {
                     <span>${escapeHtml(t('js_status_slot', { ch: targetWritingCh }))}</span>
                 </div>
                 <div style="font-size:0.74rem; color:var(--text-bright); opacity:0.9;">
-                    ${escapeHtml(t('relay_action_write_sub_done'))} · ${escapeHtml(t('js_ch_num', { ch: targetWritingCh }))}
+                    ${escapeHtml(t('relay_action_write_sub_done'))} (1.0 ${escapeHtml(CURRENCY_UNIT)}) · ${escapeHtml(t('js_ch_num', { ch: targetWritingCh }))}
                 </div>
             </div>
         `;
@@ -11470,7 +11460,29 @@ async function submitWriterContentWithPiPayment() {
         return;
     }
 
-    await executeActualWriterSubmission(relayId, subtitle, content);
+    if (!piAccessToken) {
+        const auth = await initPiAuth();
+        if (!auth || !piAccessToken) {
+            alert(t("alert_pi_uid_missing"));
+            return;
+        }
+    }
+    const freeJoin = await fetch(`${BACKEND_URL}/api/relay/join`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${piAccessToken}` },
+        body: JSON.stringify({
+            relayId,
+            ch: targetWritingCh,
+            author: currentUserId || 'Pioneer',
+            piUid: currentPiUid || localStorage.getItem('deep_blue_pi_uid') || ''
+        })
+    });
+    const freeJoinData = await freeJoin.json().catch(() => ({}));
+    if (!freeJoin.ok || !freeJoinData.success) {
+        alert(freeJoinData.message || '무료 참가 등록에 실패했습니다.');
+        return;
+    }
+    executeActualWriterSubmission(relayId, subtitle, content);
 }
 
     async function createPiU2APayment({ amount, memo, metadata, onPaymentSuccess }) {
@@ -11655,6 +11667,8 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
 
     localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
 
+    userSpentPi += 1.0;
+    currentBalance -= 1.0;
     updateWalletDisplay();
 
     alert(savedToServer ? t('alert_cand_registered_pi', { ch: targetWritingCh, cur: candidates.length, max: MAX_RELAY_SLOTS }) : t('alert_cand_registered_local'));
